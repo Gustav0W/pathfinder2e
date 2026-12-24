@@ -7,114 +7,7 @@
 <meta name="claude:search" content="Guia em português para quem está começando no Pathfinder 2ª edição (Remaster). Tem um simulador de turno com as três ações, uma calculadora de graus de sucesso, o passo a passo para criar personagem, todas as classes e ancestralidades com filtros, condições comuns e um glossário pesquisável. Cada item leva direto à página certa do Archives of Nethys. Visual escuro cor de vinho com dourado, estilo livro de regras de fantasia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#140a0d);--ink:light-dark(#1d1418,#f2e8eb);--mute:light-dark(#5e4f55,#bba9b0);
---wine:#5a1224;--wine2:light-dark(#7a1730,#c9536f);--gold:#f0b429;--line:light-dark(#eadde1,#3a2228);--card:light-dark(#faf5f6,#1f1115);
---ok:light-dark(#0f7a55,#47c79a);--bad:light-dark(#b3261e,#ff7a70)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.1;margin:0 0 .4em}
-h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px);color:var(--wine2)}h3{font-size:19px}
-a{color:var(--wine2);font-weight:600}
-p{max-width:68ch}
-.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
-.in{max-width:1240px;margin:0 auto}
-.alt{background:var(--card)}
-button,input,select{font:inherit;font-size:16px}
-button{min-height:44px;border-radius:10px;border:2px solid transparent;cursor:pointer;padding:6px 14px}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-input,select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;width:100%}
-.scroll{overflow-x:auto}
-/* topo */
-header{background:var(--wine);color:#fff;position:sticky;top:0;z-index:5}
-header .in{display:flex;gap:16px;align-items:center;padding:10px max(5vw,16px)}
-header b{font-family:Cinzel,serif;font-size:18px;white-space:nowrap}
-nav{display:flex;gap:4px;overflow-x:auto}
-nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px;font-size:15px}
-nav a:hover{background:#ffffff22}
-/* hero */
-.hero{background:var(--wine);color:#fff;padding-top:clamp(24px,4vw,48px)}
-.hero h1{color:#fff}.hero p{color:#f3dfe4}
-.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px);align-items:center}
-@media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
-.warn{background:#ffffff14;border-left:4px solid var(--gold);padding:10px 14px;border-radius:6px;font-size:15px;max-width:60ch}
-.warn a{color:var(--gold)}
-.turn{background:#2c0811;border-radius:18px;padding:clamp(16px,3vw,28px);box-shadow:0 20px 40px #0005}
-.dias{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-.dia{width:58px;height:58px;transform:rotate(45deg);border:3px solid var(--gold);border-radius:8px;display:grid;place-items:center;transition:.2s}
-.dia span{transform:rotate(-45deg);font-weight:700;font-size:13px;text-align:center;line-height:1.1}
-.dia.used{background:var(--gold);color:#2c0811}
-.reac{width:58px;height:58px;border-radius:50%;border:3px dashed #e9a8b8;display:grid;place-items:center;font-size:12px;text-align:center;font-weight:700}
-.reac.used{background:#e9a8b8;color:#2c0811;border-style:solid}
-.acts{display:flex;flex-wrap:wrap;gap:8px}
-.acts button{background:#ffffff12;color:#fff;border-color:#ffffff30;text-align:left}
-.acts button:hover{border-color:var(--gold)}
-.acts button small{color:var(--gold);font-weight:700;margin-left:6px}
-.acts button:disabled{opacity:.35;cursor:not-allowed}
-.log{margin:14px 0 0;padding:0;list-style:none;font-size:15px;color:#f3dfe4;min-height:3em}
-.log li::before{content:"› ";color:var(--gold)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
-.row label{display:flex;gap:8px;align-items:center;font-size:15px}
-.row input[type=checkbox]{width:22px;min-height:22px}
-.gold{background:var(--gold);color:#2c0811;font-weight:700}
-/* passos */
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
-.step{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative}
-.step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:16px;background:var(--wine2);color:#fff;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700}
-.step h3{margin-top:6px}
-.step p{margin:.3em 0;font-size:16px}
-/* calc */
-.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start}
-@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
-.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.fields label{font-size:14px;font-weight:600;color:var(--mute)}
-.scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:16px}
-.scale div{padding:12px 8px;border-radius:10px;text-align:center;font-weight:700;font-size:14px;background:var(--card);border:2px solid var(--line);color:var(--mute)}
-.scale div.on{color:#fff;border-color:transparent}
-.scale .d0.on{background:#8f1d17}.scale .d1.on{background:#b85c1f}.scale .d2.on{background:#1f7a55}.scale .d3.on{background:#0b5e8a}
-.out{font-size:20px;margin-top:12px}
-/* proficiência */
-.bars{display:grid;gap:8px;margin-top:10px}
-.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
-.bar i{display:block;height:22px;border-radius:6px;background:var(--wine2)}
-.bar b{text-align:right}
-/* filtros e cartões */
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.tools input{max-width:340px}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chips button{background:var(--card);border-color:var(--line);color:var(--ink);font-size:15px}
-.chips button.on{background:var(--wine2);color:#fff;border-color:var(--wine2)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
-.alt .card{background:var(--bg)}
-.card h3{margin:0;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.card h3 small{font-family:"Source Sans 3",sans-serif;font-size:13px;color:var(--mute);font-weight:600}
-.card p{margin:0;font-size:15.5px}
-.tags{display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
-.tags span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
-.alt .tags span{background:var(--card)}
-.card a{margin-top:auto;font-size:15px}
-.diff{color:var(--gold);letter-spacing:2px}
-.empty{color:var(--mute);font-style:italic}
-/* glossário */
-dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:4px 28px;margin:0}
-dl div{padding:12px 0;border-bottom:1px solid var(--line)}
-dt{font-weight:700}dt em{font-weight:400;color:var(--mute);font-style:normal;font-size:14px}
-dd{margin:2px 0 0;font-size:15.5px}
-/* atalhos */
-.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
-.links a{display:block;padding:14px;border-radius:12px;background:var(--wine);color:#fff;text-decoration:none}
-.links a small{display:block;color:#f3dfe4;font-weight:400;font-size:14px}
-.search{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-.search input{flex:1 1 240px}
-.search a{display:inline-grid;place-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--gold);color:#2c0811;text-decoration:none}
-footer{background:var(--wine);color:#f3dfe4;font-size:14px}
-footer a{color:var(--gold)}
-</style>
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 <header><div class="in"><b>Guia PF2e</b>
@@ -184,7 +77,7 @@ footer a{color:var(--gold)}
 <p>A ancestralidade é o "povo" do personagem (no 1e se chamava raça). Ela dá PV iniciais, deslocamento, aumentos de atributo e talentos próprios. Logo depois você escolhe uma <strong>herança</strong>, que é uma variação dentro dela.</p>
 <div class="tools"><input id="qa" type="search" placeholder="Buscar ancestralidade" aria-label="Buscar ancestralidade"></div>
 <div class="cards" id="ca"></div>
-<p style="margin-top:18px"><strong>Heranças versáteis</strong> podem ser combinadas com qualquer ancestralidade. Elas substituem a herança normal: changeling (filho de bruxa-hag), nefilim (sangue celestial ou infernal), aiuvarin (meio-elfo), dromaar (meio-orc) e dhampir (meio-vampiro).</p>
+<p style="margin-top:18px"><strong>Heranças versáteis</strong> podem ser combinadas com qualquer ancestralidade. Elas substituem a herança normal: <a href="ancestralidade.html#changeling">changeling</a> (filho de bruxa-hag), <a href="ancestralidade.html#nefilim">nefilim</a> (sangue celestial ou infernal), <a href="ancestralidade.html#aiuvarin">aiuvarin</a> (meio-elfo), <a href="ancestralidade.html#dromaar">dromaar</a> (meio-orc), <a href="ancestralidade.html#dhampir">dhampir</a> (meio-vampiro), <a href="ancestralidade.html#dragonblood">sangue-de-dragão</a> e <a href="ancestralidade.html#duskwalker">andarilho do crepúsculo</a>. Também há <a href="ancestralidade.html#anadi">dezenas de ancestralidades de outros livros</a>.</p>
 </div></section>
 
 <section class="band" id="condicoes"><div class="in">
@@ -213,6 +106,9 @@ footer a{color:var(--gold)}
 <p>Guia não oficial, feito para ajudar iniciantes. Os textos são resumos escritos aqui. As regras completas e oficiais estão no <a href="https://2e.aonprd.com/">Archives of Nethys</a> e nos livros Player Core. Pathfinder é marca da Paizo Inc.</p>
 </div></footer>
 
+<script src="js/classes.js"></script>
+<script src="js/anc-stats.js"></script>
+<script src="js/ancestries.js"></script>
 <script>
 {
 const aon=q=>'https://2e.aonprd.com/Search.aspx?q='+encodeURIComponent(q);
@@ -290,37 +186,7 @@ const calc=()=>{
 
 /* ---------- classes ---------- */
 const ROLES=['Todas','Dano','Defesa','Magia','Cura','Suporte','Perícias'];
-const CLS=[
- ['Guerreiro','Fighter','For ou Des',10,1,['Dano','Defesa'],'Mestre das armas, com os melhores ataques do jogo. Simples de jogar e sempre útil. Ótimo primeiro personagem.'],
- ['Bárbaro','Barbarian','For',12,1,['Dano','Defesa'],'Entra em fúria para causar muito dano e aguentar pancada. Simples e forte.'],
- ['Guardião','Guardian','For',12,2,['Defesa'],'O tanque de verdade: armadura pesada e a capacidade de proteger aliados e atrair os ataques para si.'],
- ['Campeão','Champion','For ou Des',10,2,['Defesa','Cura'],'Guerreiro sagrado ligado a uma divindade. Protege os aliados com reações e tem um pouco de cura.'],
- ['Patrulheiro','Ranger','For ou Des',10,2,['Dano','Perícias'],'Caçador que marca uma presa e se especializa em arco ou em duas armas. Bom em sobrevivência.'],
- ['Ladino','Rogue','Des (varia)',8,2,['Dano','Perícias'],'Tem mais perícias que qualquer outra classe e causa dano extra em alvos desprevenidos.'],
- ['Monge','Monk','For ou Des',10,2,['Dano','Defesa'],'Luta desarmado, é muito rápido e consegue dar vários golpes por turno.'],
- ['Espadachim','Swashbuckler','Des',10,3,['Dano'],'Duelista estiloso que acumula "panache" com manobras e o gasta em golpes finais.'],
- ['Pistoleiro','Gunslinger','Des',8,3,['Dano'],'Usa armas de fogo e bestas. Dá golpes muito fortes, mas precisa gastar ações para recarregar.'],
- ['Exemplar','Exemplar','For ou Des',10,3,['Dano'],'Semideus com "ícones" divinos que mudam de lugar durante o combate. Classe rara.'],
- ['Comandante','Commander','Int',8,3,['Suporte'],'Líder tático que dá ordens e faz os aliados agirem e se posicionarem melhor.'],
- ['Clérigo','Cleric','Sab',8,2,['Cura','Magia','Suporte'],'Conjurador divino com a melhor cura do jogo. Todo grupo agradece.'],
- ['Druida','Druid','Sab',8,2,['Magia','Cura'],'Magia da natureza. Pode se transformar em animais, ter um companheiro animal ou controlar o terreno.'],
- ['Bardo','Bard','Car',8,2,['Suporte','Magia','Cura'],'Inspira o grupo com composições e tem magias ocultas. Um dos melhores suportes.'],
- ['Mago','Wizard','Int',6,3,['Magia'],'Tem a maior variedade de magias, mas é frágil e exige planejamento.'],
- ['Feiticeiro','Sorcerer','Car',6,2,['Magia'],'Magia vinda do sangue. Conjura de forma mais flexível que o mago, porém conhece menos magias.'],
- ['Bruxa','Witch','Int',6,3,['Magia','Suporte'],'Recebe magia de um patrono misterioso através de um familiar. Tem maldições e truques especiais.'],
- ['Oráculo','Oracle','Car',8,3,['Magia','Cura'],'Magia divina com uma maldição que fica mais forte quanto mais ela é usada.'],
- ['Animista','Animist','Sab',8,3,['Magia','Suporte'],'Canaliza espíritos (apparitions) que mudam as magias disponíveis. Classe nova.'],
- ['Necromante','Necromancer','Int',6,3,['Magia'],'Invoca servos mortos-vivos temporários feitos de energia. Classe nova.'],
- ['Psíquico','Psychic','Int ou Car',6,3,['Magia','Dano'],'Magia da mente. Pode "liberar a mente" para turnos de poder muito alto.'],
- ['Cinetista','Kineticist','Con',8,2,['Dano','Magia'],'Controla elementos com impulsos que não se esgotam. Fácil de usar e muito flexível.'],
- ['Invocador','Summoner','Car',10,3,['Dano','Magia'],'Divide as ações com um eidolon, uma criatura que luta ao seu lado.'],
- ['Magus','Magus','For ou Des',8,3,['Dano','Magia'],'Mistura espada e magia, canalizando feitiços através da arma.'],
- ['Alquimista','Alchemist','Int',8,4,['Suporte','Cura'],'Cria bombas, elixires e mutagênicos todo dia. Versátil, mas exige muita organização.'],
- ['Investigador','Investigator','Int',8,3,['Perícias','Dano'],'Detetive que planeja os ataques com antecedência. Brilha fora do combate.'],
- ['Inventor','Inventor','Int',8,3,['Dano','Perícias'],'Constrói uma invenção (armadura, arma ou construto) e pode "sobrecarregá-la".'],
- ['Taumaturgo','Thaumaturge','Car',8,2,['Dano','Perícias'],'Caçador de monstros que usa amuletos e descobre a fraqueza de cada criatura.'],
- ['Runesmith','Runesmith','Int',8,3,['Suporte','Dano'],'Grava runas em aliados e inimigos e depois as detona. Classe nova.']
-];
+const CLS=window.CLASSES.map(c=>[c.pt,c.en,c.key,c.hp,c.d,c.roles,c.tag,c.s]);
 let role='Todas';
 $('fc').innerHTML=ROLES.map(r=>`<button data-r="${r}" class="${r===role?'on':''}">${r}</button>`).join('');
 const drawCls=()=>{
@@ -331,35 +197,18 @@ const drawCls=()=>{
 <div class="tags"><span>Atributo-chave: ${c[2]}</span><span>${c[3]} PV/nível</span><span class="diff" title="Dificuldade para iniciante">${'★'.repeat(c[4])}${'☆'.repeat(4-c[4])}</span></div>
 <p>${c[6]}</p>
 <div class="tags">${c[5].map(r=>`<span>${r}</span>`).join('')}</div>
-<a href="${aon(c[1])}">Ver ${c[1]} no AoN</a></article>`).join(''):'<p class="empty">Nenhuma classe encontrada.</p>';
+<div class="more"><a class="go" href="classe.html#${c[7]}">Ver página completa</a><a href="${aon(c[1])}">AoN</a></div></article>`).join(''):'<p class="empty">Nenhuma classe encontrada.</p>';
 };
 $('fc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;role=b.dataset.r;$('fc').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawCls();});
 $('qc').addEventListener('input',drawCls);
 
 /* ---------- ancestralidades ---------- */
-const ANC=[
- ['Humano','Human',8,'7,5 m (25 pés)','Versátil: pode ganhar um talento geral extra ou um treinamento a mais. Funciona com qualquer classe.'],
- ['Anão','Dwarf',10,'6 m (20 pés)','Resistente e teimoso, enxerga no escuro. Ótimo para classes de linha de frente.'],
- ['Elfo','Elf',6,'9 m (30 pés)','Rápido, perceptivo e vive muito. Combina com magos e arqueiros.'],
- ['Gnomo','Gnome',8,'7,5 m (25 pés)','Curioso e ligado ao mundo das fadas. Tem talento natural para magia.'],
- ['Goblin','Goblin',6,'7,5 m (25 pés)','Caótico, criativo e resistente a coisas nojentas. Divertido de interpretar.'],
- ['Halfling','Halfling',6,'7,5 m (25 pés)','Pequeno, sortudo e discreto. Ótimo para ladinos e bardos.'],
- ['Leshy','Leshy',8,'7,5 m (25 pés)','Espírito da natureza com corpo de planta, fungo ou cabaça.'],
- ['Orc','Orc',10,'7,5 m (25 pés)','Forte, enxerga no escuro e é difícil de derrubar.'],
- ['Gatoide','Catfolk',8,'7,5 m (25 pés)','Ágil e curioso, sempre cai de pé.'],
- ['Hobgoblin','Hobgoblin',8,'7,5 m (25 pés)','Disciplinado e organizado. Bom em táticas e alquimia.'],
- ['Kholo','Kholo',8,'7,5 m (25 pés)','Povo hiena, caçador em bando com um faro poderoso.'],
- ['Kobold','Kobold',6,'7,5 m (25 pés)','Pequeno, astuto e ligado aos dragões.'],
- ['Povo-lagarto','Lizardfolk',8,'7,5 m (25 pés)','Nada bem, tem garras e é muito paciente.'],
- ['Povo-rato','Ratfolk',6,'7,5 m (25 pés)','Esperto e prático. Tem bochechas que funcionam como bolsos.'],
- ['Tengu','Tengu',6,'7,5 m (25 pés)','Povo-corvo com bico afiado e muita lábia.'],
- ['Tripkee','Tripkee',6,'7,5 m (25 pés)','Povo-sapo pequeno que pula e escala com facilidade.']
-];
+const ANC=window.ANCESTRIES.filter(a=>!a.v).map(a=>{const st=window.ANC_STATS[a.en]||{};return [a.pt,a.en,st.hp,(st.speed||25)+' pés ('+String((st.speed||25)*0.3).replace('.',',')+' m)',a.tag,a.s]});
 const drawAnc=()=>{
  const q=norm($('qa').value);
  const l=ANC.filter(a=>!q||norm(a.join(' ')).includes(q));
  $('ca').innerHTML=l.length?l.map(a=>`<article class="card"><h3>${a[0]} <small>${a[1]}</small></h3>
-<div class="tags"><span>${a[2]} PV iniciais</span><span>${a[3]}</span></div><p>${a[4]}</p><a href="${aon(a[1])}">Ver ${a[1]} no AoN</a></article>`).join(''):'<p class="empty">Nenhuma ancestralidade encontrada.</p>';
+<div class="tags"><span>${a[2]} PV iniciais</span><span>${a[3]}</span></div><p>${a[4]}</p><div class="more"><a class="go" href="ancestralidade.html#${a[5]}">Ver página completa</a><a href="${aon(a[1])}">AoN</a></div></article>`).join(''):'<p class="empty">Nenhuma ancestralidade encontrada.</p>';
 };
 $('qa').addEventListener('input',drawAnc);
 

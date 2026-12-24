@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classe | Guia PF2e</title>
+<meta name="description" content="Página detalhada de uma classe do Pathfinder 2e em português: o que faz, como é um turno, o que ganha no nível 1, opções, proficiências, progressão do nível 1 ao 20, dicas e uma sugestão de personagem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header><div class="in"><b><a href="index.html" style="color:#fff;text-decoration:none">Guia PF2e</a></b>
+<nav class="scroll">
+<a href="index.html#turno">Turno</a><a href="index.html#criar">Criar personagem</a><a href="index.html#testes">Testes</a><a href="index.html#classes">Classes</a><a href="index.html#ancestralidades">Ancestralidades</a><a href="index.html#condicoes">Condições</a><a href="index.html#glossario">Glossário</a><a href="index.html#atalhos">Atalhos no AoN</a>
+</nav></div></header>
+
+<main id="app"><section class="band chero"><div class="in"><p>Carregando classe…</p></div></section></main>
+
+<footer class="band"><div class="in">
+<p>Guia não oficial, feito para ajudar iniciantes. Os textos são resumos escritos aqui. Os números foram conferidos no <a href="https://2e.aonprd.com/">Archives of Nethys</a>, onde estão as regras completas e oficiais. Pathfinder é marca da Paizo Inc.</p>
+</div></footer>
+
+<script src="js/classes.js"></script>
+<script src="js/levels.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C=window.CLASSES,L=window.LEVELS,R=window.RANK;
+const app=document.getElementById('app');
+const dia=n=>'<i>'+'<b></b>'.repeat(n)+'</i>';
+const big=/feat|skill increase|attribute boosts|ancestry and background|initial proficiencies/i;
+
+const render=()=>{
+ const slug=decodeURIComponent(location.hash.slice(1));
+ const i=C.findIndex(c=>c.s===slug);
+ if(i<0){
+  document.title='Classes | Guia PF2e';
+  app.innerHTML=`<section class="band chero"><div class="in"><h1>Escolha uma classe</h1><div class="allc">${C.map(c=>`<a href="#${c.s}" style="color:#fff;border-color:#ffffff40">${esc(c.pt)}</a>`).join('')}</div></div></section>`;
+  return;
+ }
+ const c=C[i],prev=C[(i-1+C.length)%C.length],next=C[(i+1)%C.length];
+ document.title=c.pt+' | Guia PF2e';
+ const lv=(L[c.k]||[]).map((t,n)=>{
+  const parts=t.split(/,\s*/).filter(p=>!/^ancestry and background$/i.test(p));
+  const own=parts.filter(p=>!big.test(p)).map(p=>`<b>${esc(window.trLevel(p))}</b>`);
+  const gen=parts.filter(p=>big.test(p)).map(p=>esc(window.trLevel(p)));
+  return `<tr class="${own.length?'hi':''}"><td>${n+1}</td><td>${[...own,...gen.map(g=>`<span class="x">${g}</span>`)].join(', ')}</td></tr>`;
+ }).join('');
+ const sv=[['Percepção',c.prof.p],['Fortitude',c.prof.f],['Reflexos',c.prof.r],['Vontade',c.prof.w]];
+ app.innerHTML=`
+<section class="band chero"><div class="in">
+<p class="crumb"><a href="index.html#classes">Classes</a> › ${esc(c.pt)}</p>
+<h1>${esc(c.pt)}</h1><p class="en">${esc(c.en)}</p>
+<p style="font-size:19px;max-width:60ch">${esc(c.tag)}</p>
+<div class="stats">
+<div><small>PV por nível</small><b>${c.hp}</b> <small style="display:inline">+ mod. de Con</small></div>
+<div><small>Atributo-chave</small><b style="font-size:18px">${esc(c.key)}</b></div>
+<div><small>Para iniciante</small><b class="diff">${'★'.repeat(c.d)}${'☆'.repeat(4-c.d)}</b></div>
+<div><small>Livro · raridade</small><b style="font-size:16px">${esc(c.src)} · ${esc(c.rar)}</b></div>
+</div>
+<div class="tags">${c.roles.map(r=>`<span>${esc(r)}</span>`).join('')}</div>
+<a class="aon" href="https://2e.aonprd.com/Classes.aspx?ID=${c.id}">Regras completas no AoN</a>
+</div></section>
+
+<section class="band"><div class="in two">
+<div><h2>O que essa classe faz</h2><p>${esc(c.what)}</p>
+<h3 style="margin-top:22px">Um turno típico</h3>
+<div class="tline">${c.turn.map(t=>`<div>${dia(t[1])}<span>${esc(t[0])}</span></div>`).join('')}</div></div>
+<div><h2>No nível 1 você ganha</h2><div class="feat">${c.l1.map(f=>`<div><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p></div>`).join('')}</div></div>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>${esc(c.opt.t)}</h2>
+<div class="cards">${c.opt.items.map(o=>`<article class="card"><h3>${esc(o[0])}</h3><p>${esc(o[1])}</p></article>`).join('')}</div>
+${c.opt.more?`<p style="margin-top:14px;color:var(--mute)">${esc(c.opt.more)}</p>`:''}
+</div></section>
+
+<section class="band"><div class="in two">
+<div><h2>Proficiências iniciais</h2>
+<div class="saves">${sv.map(s=>`<div class="${s[1]}"><small>${s[0]}</small><b>${R[s[1]]}</b></div>`).join('')}</div>
+<ul class="plist"><li><b>Perícias</b>${esc(c.prof.sk)}</li><li><b>Ataques</b>${esc(c.prof.atk)}</li><li><b>Defesas</b>${esc(c.prof.def)}</li></ul></div>
+<div><h2>Dicas para iniciante</h2><ul class="tips">${c.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+<div class="build" style="margin-top:20px"><h3>Sugestão de personagem nível 1</h3><p style="margin:0">${esc(c.build)}</p></div></div>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>Progressão do nível 1 ao 20</h2>
+<p>Em <strong>negrito</strong> estão as habilidades próprias da classe, com o nome em inglês como no AoN. Em cinza estão os ganhos que toda classe tem. As linhas destacadas são os níveis em que a classe ganha algo novo.</p>
+<div class="scroll"><table class="lv"><tbody>${lv}</tbody></table></div>
+</div></section>
+
+<section class="band"><div class="in">
+<div class="pn"><a href="#${prev.s}">← ${esc(prev.pt)}</a><a href="#${next.s}">${esc(next.pt)} →</a></div>
+<h3 style="margin-top:22px">Todas as classes</h3>
+<div class="allc">${C.map(x=>`<a href="#${x.s}" class="${x===c?'on':''}">${esc(x.pt)}</a>`).join('')}</div>
+</div></section>`;
+};
+addEventListener('hashchange',()=>{render();scrollTo(0,0);});
+render();
+}
+</script>
+</body>
+</html>

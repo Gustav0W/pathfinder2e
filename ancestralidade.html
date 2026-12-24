@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ancestralidade | Guia PF2e</title>
+<meta name="description" content="Página detalhada de uma ancestralidade do Pathfinder 2e em português: números, atributos, visão, idiomas, heranças, talentos populares, classes que combinam e dicas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header><div class="in"><b><a href="index.html" style="color:#fff;text-decoration:none">Guia PF2e</a></b>
+<nav class="scroll">
+<a href="index.html#turno">Turno</a><a href="index.html#criar">Criar personagem</a><a href="index.html#testes">Testes</a><a href="index.html#classes">Classes</a><a href="index.html#ancestralidades">Ancestralidades</a><a href="index.html#condicoes">Condições</a><a href="index.html#glossario">Glossário</a><a href="index.html#atalhos">Atalhos no AoN</a>
+</nav></div></header>
+
+<main id="app"><section class="band chero"><div class="in"><p>Carregando ancestralidade…</p></div></section></main>
+
+<footer class="band"><div class="in">
+<p>Guia não oficial, feito para ajudar iniciantes. Os textos são resumos escritos aqui. Os números foram conferidos no <a href="https://2e.aonprd.com/">Archives of Nethys</a>, onde estão as regras completas e oficiais. Pathfinder é marca da Paizo Inc.</p>
+</div></footer>
+
+<script src="js/classes.js"></script>
+<script src="js/anc-stats.js"></script>
+<script src="js/ancestries.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST=window.ANC_STATS,A=window.ANCESTRIES,T=window.ATTR,SZ=window.SIZE,V=window.VISION,RR=window.RAR;
+const slugOf=en=>en.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const byEn=Object.fromEntries(A.map(a=>[a.en,a]));
+/* Lista completa: as principais (com texto) primeiro, depois as outras da base, em ordem alfabética. */
+const ALL=[...A.map(a=>({s:a.s,en:a.en,pt:a.pt,main:true})),...Object.keys(ST).filter(k=>!byEn[k]).sort().map(k=>({s:slugOf(k),en:k,pt:k,main:false}))];
+const clsLink=n=>{const c=window.CLASSES.find(x=>x.pt===n);return c?`<a href="classe.html#${c.s}">${esc(n)}</a>`:`<a href="index.html#classes">${esc(n)}</a>`};
+const app=document.getElementById('app');
+const ft=v=>v==null?'—':v+' pés ('+String(v*0.3).replace('.',',')+' m)';
+
+const render=()=>{
+ const slug=decodeURIComponent(location.hash.slice(1));
+ const i=ALL.findIndex(x=>x.s===slug);
+ if(i<0){
+  document.title='Ancestralidades | Guia PF2e';
+  app.innerHTML=`<section class="band chero"><div class="in"><h1>Escolha uma ancestralidade</h1><div class="allc">${ALL.map(x=>`<a href="#${x.s}" style="color:#fff;border-color:#ffffff40">${esc(x.pt)}</a>`).join('')}</div></div></section>`;
+  return;
+ }
+ const x=ALL[i],a=byEn[x.en],st=ST[x.en]||{},prev=ALL[(i-1+ALL.length)%ALL.length],next=ALL[(i+1)%ALL.length];
+ document.title=x.pt+' | Guia PF2e';
+ const vers=a&&a.v;
+ const boosts=(st.boost||[]).map(b=>T[b]||b).join(', ')||'—';
+ const flaw=(st.flaw||[]).map(b=>T[b]||b).join(', ')||'Nenhuma';
+ const herNames=a&&a.her.length?a.her:(st.her||[]).map(h=>[h,'','']);
+ const stats=vers?`<div class="stats">
+<div><small>Tipo</small><b style="font-size:18px">Herança versátil</b></div>
+<div><small>Como usar</small><b style="font-size:16px">No lugar da herança de qualquer ancestralidade</b></div>
+<div><small>Livro · raridade</small><b style="font-size:16px">${esc(st.src||'')} · ${esc(RR[st.rar]||'')}</b></div></div>`:`<div class="stats">
+<div><small>PV iniciais</small><b>${st.hp??'—'}</b></div>
+<div><small>Tamanho</small><b style="font-size:18px">${esc((st.size||[]).map(z=>SZ[z]||z).join(' ou ')||'—')}</b></div>
+<div><small>Deslocamento</small><b style="font-size:18px">${ft(st.speed)}</b></div>
+<div><small>Visão</small><b style="font-size:18px">${esc(V[st.vision]??st.vision)}</b></div>
+<div><small>Livro · raridade</small><b style="font-size:16px">${esc(st.src||'')} · ${esc(RR[st.rar]||'')}</b></div></div>`;
+
+ app.innerHTML=`
+<section class="band chero"><div class="in">
+<p class="crumb"><a href="index.html#ancestralidades">Ancestralidades</a> › ${esc(x.pt)}</p>
+<h1>${esc(x.pt)}</h1><p class="en">${esc(x.en)}</p>
+${a?`<p style="font-size:19px;max-width:60ch">${esc(a.tag)}</p>`:`<p style="font-size:19px;max-width:60ch">Ancestralidade de ${esc(st.src||'outro livro')}. Esta página mostra os números oficiais. A descrição completa está no AoN.</p>`}
+${stats}
+${vers?'':`<div class="tags"><span>Aumentos: ${esc(boosts)}</span><span>Penalidade: ${esc(flaw)}</span><span>Idiomas: ${esc((st.lang||[]).join(', ')||'—')}</span></div>`}
+<a class="aon" href="https://2e.aonprd.com/${vers?'Heritages':'Ancestries'}.aspx?ID=${st.id||''}">Regras completas no AoN</a>
+</div></section>
+
+${a?`<section class="band"><div class="in two">
+<div><h2>Como é esse povo</h2><p>${esc(a.what)}</p>
+<h3 style="margin-top:22px">Combina com</h3><div class="allc">${a.good.map(g=>clsLink(g)).join('')}</div></div>
+<div><h2>Dicas para iniciante</h2><ul class="tips">${a.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+${vers?'':`<div class="build" style="margin-top:20px"><h3>Atributos no nível 1</h3><p style="margin:0">Aumentos: <strong>${esc(boosts)}</strong>. Penalidade: <strong>${esc(flaw)}</strong>. Uma ancestralidade com penalidade pode trocar os aumentos fixos e a penalidade por dois aumentos livres, se preferir.</p></div>`}</div>
+</div></section>`:''}
+
+${herNames.length?`<section class="band alt"><div class="in">
+<h2>Heranças</h2>
+<p>A herança é uma variação dentro da ancestralidade, escolhida no nível 1. Você também pode usar uma <a href="#aiuvarin">herança versátil</a> no lugar dela.</p>
+<div class="cards">${herNames.map(h=>`<article class="card"><h3>${esc(h[1]||h[0])}${h[1]?` <small>${esc(h[0])}</small>`:''}</h3>${h[2]?`<p>${esc(h[2])}</p>`:''}<div class="more"><a href="https://2e.aonprd.com/Search.aspx?q=${encodeURIComponent(h[0])}">Ver no AoN</a></div></article>`).join('')}</div>
+</div></section>`:''}
+
+${a&&a.feats.length?`<section class="band"><div class="in">
+<h2>Talentos populares de nível 1</h2>
+<div class="feat">${a.feats.map(f=>`<div><h3><a href="https://2e.aonprd.com/Search.aspx?q=${encodeURIComponent(f[0])}">${esc(f[0])}</a></h3><p>${esc(f[1])}</p></div>`).join('')}</div>
+</div></section>`:''}
+
+<section class="band${a&&a.feats.length?' alt':''}"><div class="in">
+<div class="pn"><a href="#${prev.s}">← ${esc(prev.pt)}</a><a href="#${next.s}">${esc(next.pt)} →</a></div>
+<h3 style="margin-top:22px">Principais</h3>
+<div class="allc">${ALL.filter(y=>y.main).map(y=>`<a href="#${y.s}" class="${y===x?'on':''}">${esc(y.pt)}</a>`).join('')}</div>
+<h3 style="margin-top:18px">De outros livros</h3>
+<div class="allc">${ALL.filter(y=>!y.main).map(y=>`<a href="#${y.s}" class="${y===x?'on':''}">${esc(y.pt)}</a>`).join('')}</div>
+</div></section>`;
+};
+addEventListener('hashchange',()=>{render();scrollTo(0,0);});
+render();
+}
+</script>
+</body>
+</html>
