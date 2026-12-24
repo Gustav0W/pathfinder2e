@@ -69,15 +69,14 @@
 <input id="qc" type="search" placeholder="Buscar classe (ex.: cura, arco, magia)" aria-label="Buscar classe">
 <div class="chips" id="fc"></div>
 </div>
-<div class="cards" id="cc"></div>
+<div id="cc"></div>
 </div></section>
 
 <section class="band alt" id="ancestralidades"><div class="in">
 <h2>Ancestralidades</h2>
 <p>A ancestralidade é o "povo" do personagem (no 1e se chamava raça). Ela dá PV iniciais, deslocamento, aumentos de atributo e talentos próprios. Logo depois você escolhe uma <strong>herança</strong>, que é uma variação dentro dela.</p>
 <div class="tools"><input id="qa" type="search" placeholder="Buscar ancestralidade" aria-label="Buscar ancestralidade"></div>
-<div class="cards" id="ca"></div>
-<p style="margin-top:18px"><strong>Heranças versáteis</strong> podem ser combinadas com qualquer ancestralidade. Elas substituem a herança normal: <a href="ancestralidade.html#changeling">changeling</a> (filho de bruxa-hag), <a href="ancestralidade.html#nephilim">nephilim</a> (sangue celestial ou infernal), <a href="ancestralidade.html#aiuvarin">aiuvarin</a> (meio-elfo), <a href="ancestralidade.html#dromaar">dromaar</a> (meio-orc), <a href="ancestralidade.html#dhampir">dhampir</a> (meio-vampiro), <a href="ancestralidade.html#dragonblood">dragonblood</a> (sangue de dragão) e <a href="ancestralidade.html#duskwalker">duskwalker</a> (alma guardada pelos psicopompos). Também há <a href="ancestralidade.html#anadi">dezenas de ancestralidades de outros livros</a>.</p>
+<div id="ca"></div>
 </div></section>
 
 <section class="band" id="condicoes"><div class="in">
@@ -193,23 +192,41 @@ $('fc').innerHTML=ROLES.map(r=>`<button data-r="${r}" class="${r===role?'on':''}
 const drawCls=()=>{
  const q=norm($('qc').value);
  const list=CLS.filter(c=>(role==='Todas'||c[5].includes(role))&&(!q||norm(c.join(' ')).includes(q)));
- $('cc').innerHTML=list.length?list.map(c=>`<article class="card">
+ const RAR=[['Comum','Comuns','livres para qualquer jogador'],['Incomum','Incomuns','combine com o mestre antes'],['Raro','Rara','precisa da permissão do mestre']];
+ const card=c=>`<article class="card">
 <div class="chead">${window.classAvatar(window.CLASSES.find(x=>x.s===c[7]),52)}<h3>${c[0]} ${c[0]!==c[1]?`<small>${c[1]}</small>`:''}</h3></div>
 <div class="tags"><span>Atributo-chave: ${c[2]}</span><span>${c[3]} PV/nível</span><span class="diff" title="Dificuldade para iniciante">${'★'.repeat(c[4])}${'☆'.repeat(4-c[4])}</span></div>
 <p>${c[6]}</p>
 <div class="tags">${c[5].map(r=>`<span class="role" style="--rc:${window.ROLE_COLORS[r]}">${r}</span>`).join('')}</div>
-<div class="more"><a class="go" href="classe.html#${c[7]}">Ver página completa</a><a href="${aon(c[1])}">AoN</a></div></article>`).join(''):'<p class="empty">Nenhuma classe encontrada.</p>';
+<div class="more"><a class="go" href="classe.html#${c[7]}">Ver página completa</a><a href="${aon(c[1])}">AoN</a></div></article>`;
+ const rarOf=c=>window.CLASSES.find(x=>x.s===c[7]).rar;
+ $('cc').innerHTML=list.length?RAR.map(([r,t,n])=>{const g=list.filter(c=>rarOf(c)===r);return g.length?`<h3 class="grp">${t} <small>${g.length} · ${n}</small></h3><div class="cards">${g.map(card).join('')}</div>`:''}).join(''):'<p class="empty">Nenhuma classe encontrada.</p>';
 };
 $('fc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;role=b.dataset.r;$('fc').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawCls();});
 $('qc').addEventListener('input',drawCls);
 
 /* ---------- ancestralidades ---------- */
-const ANC=window.ANCESTRIES.filter(a=>!a.v).map(a=>{const st=window.ANC_STATS[a.en]||{};return [a.pt,a.en,st.hp,(st.speed||25)+' pés ('+String((st.speed||25)*0.3).replace('.',',')+' m)',a.tag,a.s,window.ancKey(a.en),window.ancColor(a.en)]});
+const ANC=window.ANCESTRIES.map(a=>{const st=window.ANC_STATS[a.en]||{};return [a.pt,a.en,st.hp,(st.speed||25)+' pés ('+String((st.speed||25)*0.3).replace('.',',')+' m)',a.tag,a.s,window.ancKey(a.en),window.ancColor(a.en)]});
 const drawAnc=()=>{
  const q=norm($('qa').value);
  const l=ANC.filter(a=>!q||norm(a.join(' ')).includes(q));
- $('ca').innerHTML=l.length?l.map(a=>`<article class="card"><div class="chead">${window.ancAvatar(a[1],52)}<h3>${a[0]} ${a[0]!==a[1]?`<small>${a[1]}</small>`:''}</h3></div>
-<div class="tags"><span>${a[2]} PV iniciais</span><span>${a[3]}</span></div><p>${a[4]}</p><div class="more"><a class="go" href="ancestralidade.html#${a[5]}">Ver página completa</a><a href="${aon(a[1])}">AoN</a></div></article>`).join(''):'<p class="empty">Nenhuma ancestralidade encontrada.</p>';
+ const full=a=>`<article class="card"><div class="chead">${window.ancAvatar(a[1],52)}<h3>${a[0]} ${a[0]!==a[1]?`<small>${a[1]}</small>`:''}</h3></div>
+${a[2]?`<div class="tags"><span>${a[2]} PV iniciais</span><span>${a[3]}</span></div>`:''}<p>${a[4]}</p><div class="more"><a class="go" href="ancestralidade.html#${a[5]}">Ver página completa</a><a href="${aon(a[1])}">AoN</a></div></article>`;
+ const isV=a=>window.ANCESTRIES.find(x=>x.en===a[1]).v;
+ const srcOf=a=>(window.ANC_STATS[a[1]]||{}).src;
+ /* Ancestralidades de outros livros: só os números oficiais, sem texto próprio ainda. */
+ const RR={common:'Comum',uncommon:'Incomum',rare:'Rara'};
+ const known=new Set(window.ANCESTRIES.map(x=>x.en));
+ const others=Object.entries(window.ANC_STATS).filter(([k])=>!known.has(k)).sort((x,y)=>x[0].localeCompare(y[0])).filter(([k,s])=>!q||norm(k+' '+s.src).includes(q));
+ const mini=([k,s])=>`<a class="mini" href="ancestralidade.html#${k.toLowerCase().replace(/[^a-z0-9]+/g,'-')}">${window.ancAvatar(k,40)}<span><b>${k}</b><small>${s.src}${s.hp?` · ${s.hp} PV`:''} · ${RR[s.rar]||''}</small></span></a>`;
+ const groups=[
+  ['Player Core','o livro básico: as mais comuns em qualquer mesa',l.filter(a=>!isV(a)&&srcOf(a)==='Player Core')],
+  ['Player Core 2','o segundo livro básico',l.filter(a=>!isV(a)&&srcOf(a)==='Player Core 2')],
+  ['Heranças versáteis','combinam com qualquer ancestralidade, no lugar da herança normal',l.filter(isV)]
+ ];
+ const html=groups.map(([t,n,g])=>g.length?`<h3 class="grp">${t} <small>${g.length} · ${n}</small></h3><div class="cards">${g.map(full).join('')}</div>`:'').join('')
+  +(others.length?`<h3 class="grp">Outros livros <small>${others.length} · números oficiais, a descrição completa está no AoN</small></h3><div class="minis">${others.map(mini).join('')}</div>`:'');
+ $('ca').innerHTML=html||'<p class="empty">Nenhuma ancestralidade encontrada.</p>';
 };
 $('qa').addEventListener('input',drawAnc);
 

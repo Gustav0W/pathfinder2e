@@ -195,3 +195,11 @@ footer a{color:var(--gold)}
 .ava .face{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff,#e6e9e3);box-shadow:0 0 0 3px var(--acc),0 4px 10px rgb(0 0 0/.35)}
 .ava .face img{position:absolute;left:50%;top:50%;max-width:none;height:auto;mix-blend-mode:multiply}
 .ava>.emblem{display:none}.ava.noimg .face{display:none}.ava.noimg>.emblem{display:block}
+/* grupos de classes e ancestralidades */
+.grp{font-family:Cinzel,Georgia,serif;font-size:22px;margin:30px 0 14px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.grp:first-child{margin-top:8px}
+.grp small{font-family:"Source Sans 3",sans-serif;font-size:15px;font-weight:400;color:var(--mute)}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}
+.mini{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink);font-weight:400}
+.mini:hover{border-color:var(--wine2)}
+.mini b{display:block;font-size:15px}.mini small{display:block;font-size:13px;color:var(--mute)}

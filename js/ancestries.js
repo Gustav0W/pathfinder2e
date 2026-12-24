@@ -182,11 +182,11 @@ window.RAR={common:'Comum',uncommon:'Incomum',rare:'Rara'};
 
 /* Imagens das ancestralidades colocadas pelo dono do site em img/ancestralidades/.
    Se uma imagem não existir, a página mostra o brasão no lugar. */
-window.ANC_IMG={Human:'human.webp',Dwarf:'dwarf.png',Elf:'elf.png',Gnome:'gnome.png',Goblin:'goblin.png',Halfling:'halfling.webp',Leshy:'leshy.webp',Orc:'orc.webp',Hobgoblin:'hobgoblin.webp',Kholo:'kholo.png',Kobold:'kobold.webp',Lizardfolk:'lizardfolk.webp',Ratfolk:'ratfolk.png',Tengu:'tengu.webp',Tripkee:'tripkee.png'};
+window.ANC_IMG={Catfolk:'catfolk.webp',Human:'human.webp',Dwarf:'dwarf.png',Elf:'elf.png',Gnome:'gnome.png',Goblin:'goblin.png',Halfling:'halfling.webp',Leshy:'leshy.webp',Orc:'orc.webp',Hobgoblin:'hobgoblin.webp',Kholo:'kholo.png',Kobold:'kobold.webp',Lizardfolk:'lizardfolk.webp',Ratfolk:'ratfolk.png',Tengu:'tengu.webp',Tripkee:'tripkee.png'};
 
 /* Recorte do rosto para o retrato redondo: [x, y, zoom].
    x e y = onde fica o centro do rosto na imagem (0 a 1); zoom = quantas vezes a imagem é maior que o círculo. */
-window.ANC_FACE={Human:[.55,.075,5.6],Dwarf:[.5,.2,4.4],Elf:[.48,.12,5],Gnome:[.44,.235,4.2],Goblin:[.58,.34,3.4],Halfling:[.47,.11,3.8],Leshy:[.53,.17,4.6],Orc:[.24,.14,5],Hobgoblin:[.45,.24,4.4],Kholo:[.45,.16,3.8],Kobold:[.58,.13,3.2],Lizardfolk:[.38,.27,4.6],Ratfolk:[.38,.15,3.4],Tengu:[.44,.085,6],Tripkee:[.58,.29,2.6]};
+window.ANC_FACE={Catfolk:[.42,.1,4.4],Human:[.55,.075,5.6],Dwarf:[.5,.2,4.4],Elf:[.48,.12,5],Gnome:[.44,.235,4.2],Goblin:[.58,.34,3.4],Halfling:[.47,.11,3.8],Leshy:[.53,.17,4.6],Orc:[.24,.14,5],Hobgoblin:[.45,.24,4.4],Kholo:[.45,.16,3.8],Kobold:[.58,.13,3.2],Lizardfolk:[.38,.27,4.6],Ratfolk:[.38,.15,3.4],Tengu:[.44,.085,6],Tripkee:[.58,.29,2.6]};
 window.ancAvatar=function(en,size){
  const f=(window.ANC_FACE||{})[en],img=(window.ANC_IMG||{})[en],col=window.ancColor(en),em=window.emblem(window.ancKey(en),col,size,'anc',en);
  if(!f||!img)return em;
