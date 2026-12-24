@@ -23,6 +23,7 @@
 
 <script src="js/classes.js"></script>
 <script src="js/levels.js"></script>
+<script src="js/art.js"></script>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -41,6 +42,8 @@ const render=()=>{
  }
  const c=C[i],prev=C[(i-1+C.length)%C.length],next=C[(i+1)%C.length];
  document.title=c.pt+' | Guia PF2e';
+ const col=window.classColor(c);
+ document.documentElement.style.setProperty('--acc',col);
  const lv=(L[c.k]||[]).map((t,n)=>{
   const parts=t.split(/,\s*/).filter(p=>!/^ancestry and background$/i.test(p));
   const own=parts.filter(p=>!big.test(p)).map(p=>`<b>${esc(window.trLevel(p))}</b>`);
@@ -49,7 +52,7 @@ const render=()=>{
  }).join('');
  const sv=[['Percepção',c.prof.p],['Fortitude',c.prof.f],['Reflexos',c.prof.r],['Vontade',c.prof.w]];
  app.innerHTML=`
-<section class="band chero"><div class="in">
+<section class="band chero"><div class="in hg"><div>
 <p class="crumb"><a href="index.html#classes">Classes</a> › ${esc(c.pt)}</p>
 <h1>${esc(c.pt)}</h1><p class="en">${esc(c.en)}</p>
 <p style="font-size:19px;max-width:60ch">${esc(c.tag)}</p>
@@ -59,9 +62,9 @@ const render=()=>{
 <div><small>Para iniciante</small><b class="diff">${'★'.repeat(c.d)}${'☆'.repeat(4-c.d)}</b></div>
 <div><small>Livro · raridade</small><b style="font-size:16px">${esc(c.src)} · ${esc(c.rar)}</b></div>
 </div>
-<div class="tags">${c.roles.map(r=>`<span>${esc(r)}</span>`).join('')}</div>
+<div class="tags">${c.roles.map(r=>`<span class="role" style="--rc:${window.ROLE_COLORS[r]}">${esc(r)}</span>`).join('')}</div>
 <a class="aon" href="https://2e.aonprd.com/Classes.aspx?ID=${c.id}">Regras completas no AoN</a>
-</div></section>
+</div><div class="art">${window.emblem(c.k,col,240,'class')}</div></div></section>
 
 <section class="band"><div class="in two">
 <div><h2>O que essa classe faz</h2><p>${esc(c.what)}</p>

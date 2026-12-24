@@ -24,6 +24,7 @@
 <script src="js/classes.js"></script>
 <script src="js/anc-stats.js"></script>
 <script src="js/ancestries.js"></script>
+<script src="js/art.js"></script>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -46,6 +47,8 @@ const render=()=>{
  }
  const x=ALL[i],a=byEn[x.en],st=ST[x.en]||{},prev=ALL[(i-1+ALL.length)%ALL.length],next=ALL[(i+1)%ALL.length];
  document.title=x.pt+' | Guia PF2e';
+ const col=window.ancColor(x.en);
+ document.documentElement.style.setProperty('--acc',col);
  const vers=a&&a.v;
  const boosts=(st.boost||[]).map(b=>T[b]||b).join(', ')||'—';
  const flaw=(st.flaw||[]).map(b=>T[b]||b).join(', ')||'Nenhuma';
@@ -61,14 +64,14 @@ const render=()=>{
 <div><small>Livro · raridade</small><b style="font-size:16px">${esc(st.src||'')} · ${esc(RR[st.rar]||'')}</b></div></div>`;
 
  app.innerHTML=`
-<section class="band chero"><div class="in">
+<section class="band chero"><div class="in hg"><div>
 <p class="crumb"><a href="index.html#ancestralidades">Ancestralidades</a> › ${esc(x.pt)}</p>
 <h1>${esc(x.pt)}</h1><p class="en">${esc(x.en)}</p>
 ${a?`<p style="font-size:19px;max-width:60ch">${esc(a.tag)}</p>`:`<p style="font-size:19px;max-width:60ch">Ancestralidade de ${esc(st.src||'outro livro')}. Esta página mostra os números oficiais. A descrição completa está no AoN.</p>`}
 ${stats}
 ${vers?'':`<div class="tags"><span>Aumentos: ${esc(boosts)}</span><span>Penalidade: ${esc(flaw)}</span><span>Idiomas: ${esc((st.lang||[]).join(', ')||'—')}</span></div>`}
 <a class="aon" href="https://2e.aonprd.com/${vers?'Heritages':'Ancestries'}.aspx?ID=${st.id||''}">Regras completas no AoN</a>
-</div></section>
+</div><div class="art">${window.emblem(window.ancKey(x.en),col,230,'anc',x.en)}</div></div></section>
 
 ${a?`<section class="band"><div class="in two">
 <div><h2>Como é esse povo</h2><p>${esc(a.what)}</p>

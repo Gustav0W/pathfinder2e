@@ -1,6 +1,6 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f7f6,#151618);--ink:light-dark(#1c1e20,#e9ecea);--mute:light-dark(#575e64,#a4abb1);
---wine:#24272b;--wine2:light-dark(#3b7a38,#8ccc88);--gold:#8ccc88;--on:#14201a;--soft:#c3c9ce;--line:light-dark(#dce1dc,#30343a);--card:light-dark(#ffffff,#1e2023);
+--acc:#8ccc88;--wine:#24272b;--wine2:light-dark(color-mix(in srgb,var(--acc) 52%,#1c1e20),var(--acc));--gold:var(--acc);--on:#14201a;--soft:#c3c9ce;--line:light-dark(#dce1dc,#30343a);--card:light-dark(#ffffff,#1e2023);
 --ok:light-dark(#0f7a55,#47c79a);--bad:light-dark(#b3261e,#ff7a70)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -88,7 +88,7 @@ nav a:hover{background:#ffffff22}
 .tags span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
 .alt .tags span{background:var(--card)}
 .card a{margin-top:auto;font-size:15px}
-.diff{color:var(--gold);letter-spacing:2px}
+.diff{color:light-dark(#9c7514,#e8c46a);letter-spacing:2px}.chero .diff{color:#e8c46a}
 .empty{color:var(--mute);font-style:italic}
 /* glossário */
 dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:4px 28px;margin:0}
@@ -106,7 +106,7 @@ footer{background:var(--wine);color:var(--soft);font-size:14px}
 footer a{color:var(--gold)}
 /* página de classe */
 .crumb{font-size:15px;margin:0 0 10px}.crumb a{color:var(--gold)}
-.chero{background:var(--wine);color:#fff}
+.chero{background:radial-gradient(circle at 84% 45%,color-mix(in srgb,var(--acc) 24%,transparent),transparent 55%),var(--wine);color:#fff}
 .chero h1{color:#fff;margin-bottom:.1em}.chero .en{font-size:20px;color:var(--soft);margin:0 0 14px}
 .chero p{color:var(--soft)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:22px 0 6px}
@@ -150,3 +150,11 @@ footer a{color:var(--gold)}
 .card .more{display:flex;gap:14px;flex-wrap:wrap;margin-top:auto}
 .card .more a{margin:0}
 .card .go{display:inline-grid;place-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:var(--gold);color:var(--on);text-decoration:none}
+/* brasões e cores por função */
+.hg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,56px);align-items:center}
+.art svg{display:block;width:clamp(150px,22vw,250px);height:auto;filter:drop-shadow(0 18px 30px rgb(0 0 0/.45))}
+@media(max-width:700px){.hg{grid-template-columns:minmax(0,1fr)}.art{order:-1}.art svg{width:116px}}
+.chead{display:flex;gap:12px;align-items:center}.chead h3{flex:1}
+.chead .emblem{flex:none;filter:drop-shadow(0 4px 8px rgb(0 0 0/.3))}
+.tags span.role{border-color:color-mix(in srgb,var(--rc) 60%,transparent)}
+.role::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rc);margin-right:6px;vertical-align:1px}

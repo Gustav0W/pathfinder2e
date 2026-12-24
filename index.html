@@ -109,6 +109,7 @@
 <script src="js/classes.js"></script>
 <script src="js/anc-stats.js"></script>
 <script src="js/ancestries.js"></script>
+<script src="js/art.js"></script>
 <script>
 {
 const aon=q=>'https://2e.aonprd.com/Search.aspx?q='+encodeURIComponent(q);
@@ -186,28 +187,28 @@ const calc=()=>{
 
 /* ---------- classes ---------- */
 const ROLES=['Todas','Dano','Defesa','Magia','Cura','Suporte','Perícias'];
-const CLS=window.CLASSES.map(c=>[c.pt,c.en,c.key,c.hp,c.d,c.roles,c.tag,c.s]);
+const CLS=window.CLASSES.map(c=>[c.pt,c.en,c.key,c.hp,c.d,c.roles,c.tag,c.s,c.k,window.classColor(c)]);
 let role='Todas';
 $('fc').innerHTML=ROLES.map(r=>`<button data-r="${r}" class="${r===role?'on':''}">${r}</button>`).join('');
 const drawCls=()=>{
  const q=norm($('qc').value);
  const list=CLS.filter(c=>(role==='Todas'||c[5].includes(role))&&(!q||norm(c.join(' ')).includes(q)));
  $('cc').innerHTML=list.length?list.map(c=>`<article class="card">
-<h3>${c[0]} <small>${c[1]}</small></h3>
+<div class="chead">${window.emblem(c[8],c[9],52,'class')}<h3>${c[0]} <small>${c[1]}</small></h3></div>
 <div class="tags"><span>Atributo-chave: ${c[2]}</span><span>${c[3]} PV/nível</span><span class="diff" title="Dificuldade para iniciante">${'★'.repeat(c[4])}${'☆'.repeat(4-c[4])}</span></div>
 <p>${c[6]}</p>
-<div class="tags">${c[5].map(r=>`<span>${r}</span>`).join('')}</div>
+<div class="tags">${c[5].map(r=>`<span class="role" style="--rc:${window.ROLE_COLORS[r]}">${r}</span>`).join('')}</div>
 <div class="more"><a class="go" href="classe.html#${c[7]}">Ver página completa</a><a href="${aon(c[1])}">AoN</a></div></article>`).join(''):'<p class="empty">Nenhuma classe encontrada.</p>';
 };
 $('fc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;role=b.dataset.r;$('fc').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawCls();});
 $('qc').addEventListener('input',drawCls);
 
 /* ---------- ancestralidades ---------- */
-const ANC=window.ANCESTRIES.filter(a=>!a.v).map(a=>{const st=window.ANC_STATS[a.en]||{};return [a.pt,a.en,st.hp,(st.speed||25)+' pés ('+String((st.speed||25)*0.3).replace('.',',')+' m)',a.tag,a.s]});
+const ANC=window.ANCESTRIES.filter(a=>!a.v).map(a=>{const st=window.ANC_STATS[a.en]||{};return [a.pt,a.en,st.hp,(st.speed||25)+' pés ('+String((st.speed||25)*0.3).replace('.',',')+' m)',a.tag,a.s,window.ancKey(a.en),window.ancColor(a.en)]});
 const drawAnc=()=>{
  const q=norm($('qa').value);
  const l=ANC.filter(a=>!q||norm(a.join(' ')).includes(q));
- $('ca').innerHTML=l.length?l.map(a=>`<article class="card"><h3>${a[0]} <small>${a[1]}</small></h3>
+ $('ca').innerHTML=l.length?l.map(a=>`<article class="card"><div class="chead">${window.emblem(a[6],a[7],48,'anc')}<h3>${a[0]} <small>${a[1]}</small></h3></div>
 <div class="tags"><span>${a[2]} PV iniciais</span><span>${a[3]}</span></div><p>${a[4]}</p><div class="more"><a class="go" href="ancestralidade.html#${a[5]}">Ver página completa</a><a href="${aon(a[1])}">AoN</a></div></article>`).join(''):'<p class="empty">Nenhuma ancestralidade encontrada.</p>';
 };
 $('qa').addEventListener('input',drawAnc);
