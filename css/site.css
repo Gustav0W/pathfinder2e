@@ -203,3 +203,5 @@ footer a{color:var(--gold)}
 .mini{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink);font-weight:400}
 .mini:hover{border-color:var(--wine2)}
 .mini b{display:block;font-size:15px}.mini small{display:block;font-size:13px;color:var(--mute)}
+.mini{align-items:flex-start}.mini .ava,.mini>.emblem{margin-top:2px}.mini i{display:block;font-style:normal;font-size:14px;line-height:1.35;margin:2px 0 3px}
+.mini .emblem,.mini .ava{flex:none}

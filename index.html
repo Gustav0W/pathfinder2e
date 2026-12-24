@@ -217,15 +217,15 @@ ${a[2]?`<div class="tags"><span>${a[2]} PV iniciais</span><span>${a[3]}</span></
  /* Ancestralidades de outros livros: só os números oficiais, sem texto próprio ainda. */
  const RR={common:'Comum',uncommon:'Incomum',rare:'Rara'};
  const known=new Set(window.ANCESTRIES.map(x=>x.en));
- const others=Object.entries(window.ANC_STATS).filter(([k])=>!known.has(k)).sort((x,y)=>x[0].localeCompare(y[0])).filter(([k,s])=>!q||norm(k+' '+s.src).includes(q));
- const mini=([k,s])=>`<a class="mini" href="ancestralidade.html#${k.toLowerCase().replace(/[^a-z0-9]+/g,'-')}">${window.ancAvatar(k,40)}<span><b>${k}</b><small>${s.src}${s.hp?` · ${s.hp} PV`:''} · ${RR[s.rar]||''}</small></span></a>`;
+ const others=Object.entries(window.ANC_STATS).filter(([k])=>!known.has(k)).sort((x,y)=>x[0].localeCompare(y[0])).filter(([k,s])=>!q||norm(k+' '+s.src+' '+((window.ANC_BRIEF||{})[k]||'')).includes(q));
+ const mini=([k,s])=>`<a class="mini" href="ancestralidade.html#${k.toLowerCase().replace(/[^a-z0-9]+/g,'-')}">${window.ancAvatar(k,40)}<span><b>${k}</b>${(window.ANC_BRIEF||{})[k]?`<i>${window.ANC_BRIEF[k]}</i>`:''}<small>${s.src}${s.hp?` · ${s.hp} PV`:''} · ${RR[s.rar]||''}</small></span></a>`;
  const groups=[
   ['Player Core','o livro básico: as mais comuns em qualquer mesa',l.filter(a=>!isV(a)&&srcOf(a)==='Player Core')],
   ['Player Core 2','o segundo livro básico',l.filter(a=>!isV(a)&&srcOf(a)==='Player Core 2')],
   ['Heranças versáteis','combinam com qualquer ancestralidade, no lugar da herança normal',l.filter(isV)]
  ];
  const html=groups.map(([t,n,g])=>g.length?`<h3 class="grp">${t} <small>${g.length} · ${n}</small></h3><div class="cards">${g.map(full).join('')}</div>`:'').join('')
-  +(others.length?`<h3 class="grp">Outros livros <small>${others.length} · números oficiais, a descrição completa está no AoN</small></h3><div class="minis">${others.map(mini).join('')}</div>`:'');
+  +(others.length?`<h3 class="grp">Outros livros <small>${others.length} · o que cada uma é, em uma frase; os números oficiais estão na página</small></h3><div class="minis">${others.map(mini).join('')}</div>`:'');
  $('ca').innerHTML=html||'<p class="empty">Nenhuma ancestralidade encontrada.</p>';
 };
 $('qa').addEventListener('input',drawAnc);
