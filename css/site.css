@@ -26,6 +26,19 @@ header b{font-family:Cinzel,serif;font-size:18px;white-space:nowrap;flex:none}
 nav{display:flex;gap:4px;overflow-x:auto}
 nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px;font-size:15px}
 nav a:hover{background:#ffffff22}
+.burger{display:none}
+@media(max-width:760px){
+header .in{flex-wrap:wrap;gap:0 16px}
+.burger{display:grid;align-content:center;gap:5px;margin-left:auto;width:44px;height:44px;padding:0 10px;background:transparent;border:1px solid #ffffff30;border-radius:10px}
+.burger span{display:block;height:2px;border-radius:2px;background:#fff;transition:transform .2s,opacity .2s}
+header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+header.open .burger span:nth-child(2){opacity:0}
+header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+header nav{display:none;flex-basis:100%;flex-direction:column;gap:2px;padding:8px 0 6px;overflow:visible}
+header.open nav{display:flex}
+header nav a{font-size:17px;padding:12px 10px;border-top:1px solid #ffffff14;border-radius:0}
+header nav a:first-child{border-top:0}
+}
 /* hero */
 .hero{background:var(--wine);color:#fff;padding-top:clamp(24px,4vw,48px)}
 .hero h1{color:#fff}.hero p{color:var(--soft)}
