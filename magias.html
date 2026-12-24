@@ -66,6 +66,23 @@
 .empty2 button{margin-top:10px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--wine);color:#fff;padding:10px 18px;border-radius:10px;box-shadow:0 8px 24px #0006;font-weight:600;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
+/* maguinho do topo */
+.chero .in{position:relative}
+.chero .in>*:not(#wiz){position:relative}
+#wiz{--p:8px;position:absolute;right:1%;bottom:calc(-1 * clamp(28px,4vw,60px));width:calc(var(--p)*26);height:calc(var(--p)*27);pointer-events:none}
+#wiz svg{display:block;width:100%;height:100%;transition:transform .12s}
+#wiz.surpresa svg{transform:translateY(calc(var(--p)*-1))}
+#wiz .ember{transition:fill .5s}
+#wiz.traga .ember{fill:#ffe08a}
+#wiz i{position:absolute;display:block;pointer-events:none;opacity:0}
+#wiz .puff{background:#c3c9ce;animation:puff ease-out forwards}
+#wiz .puff.wisp{background:#a4abb1}
+#wiz .puff.dark{background:#6b7278}
+#wiz .flame{animation:flame ease-out forwards;box-shadow:0 0 calc(var(--p)*1.2) #ff8a4c99}
+@keyframes puff{0%{opacity:.85;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.6)}}
+@keyframes flame{0%{opacity:1;transform:translate(0,0) scale(1.2)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
+@media(max-width:1000px){#wiz{--p:5.5px}}
+@media(max-width:700px){#wiz{--p:4px;right:0}.mtabs{padding-right:110px}}
 </style>
 </head>
 <body>
@@ -76,6 +93,7 @@
 <script src="js/nav.js"></script>
 
 <section class="band chero"><div class="in">
+<div id="wiz" aria-hidden="true"></div>
 <h1>Magias</h1>
 <p>Truques e magias de rank 1 e 2 do Player Core 1 e 2, resumidos em português. Marque com <b>Sei</b> as que o seu personagem conhece e coloque no <b>Do dia</b> as que ele preparou. No dia da sessão é só abrir a aba Do dia e consultar.</p>
 <p style="font-size:15px">A lista fica salva neste navegador. Para usar em outro aparelho, toque em <b>Levar para outro aparelho</b> e abra o link lá.</p>
@@ -100,6 +118,7 @@
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="js/wizard.js"></script>
 <script src="js/spells-data.js"></script>
 <script src="js/spells-pt.js"></script>
 <script>
