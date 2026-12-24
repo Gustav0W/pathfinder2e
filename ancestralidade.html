@@ -71,7 +71,9 @@ ${a?`<p style="font-size:19px;max-width:60ch">${esc(a.tag)}</p>`:`<p style="font
 ${stats}
 ${vers?'':`<div class="tags"><span>Aumentos: ${esc(boosts)}</span><span>Penalidade: ${esc(flaw)}</span><span>Idiomas: ${esc((st.lang||[]).join(', ')||'—')}</span></div>`}
 <a class="aon" href="https://2e.aonprd.com/${vers?'Heritages':'Ancestries'}.aspx?ID=${st.id||''}">Regras completas no AoN</a>
-</div><div class="art">${window.emblem(window.ancKey(x.en),col,230,'anc',x.en)}</div></div></section>
+</div>${(window.ANC_IMG||{})[x.en]
+ ?`<div class="art"><figure class="portrait"><img src="img/ancestralidades/${window.ANC_IMG[x.en]}" alt="Ilustração de ${esc(x.pt)}" onerror="this.closest('.art').classList.add('noimg')"><span class="badge">${window.emblem(window.ancKey(x.en),col,76,'anc',x.en)}</span></figure><div class="solo">${window.emblem(window.ancKey(x.en),col,230,'anc',x.en)}</div></div>`
+ :`<div class="art">${window.emblem(window.ancKey(x.en),col,230,'anc',x.en)}</div>`}</div></section>
 
 ${a?`<section class="band"><div class="in two">
 <div><h2>Como é esse povo</h2><p>${esc(a.what)}</p>
@@ -83,7 +85,7 @@ ${vers?'':`<div class="build" style="margin-top:20px"><h3>Atributos no nível 1<
 ${herNames.length?`<section class="band alt"><div class="in">
 <h2>Heranças</h2>
 <p>A herança é uma variação dentro da ancestralidade, escolhida no nível 1. Você também pode usar uma <a href="#aiuvarin">herança versátil</a> no lugar dela.</p>
-<div class="cards">${herNames.map(h=>`<article class="card"><h3>${esc(h[1]||h[0])}${h[1]?` <small>${esc(h[0])}</small>`:''}</h3>${h[2]?`<p>${esc(h[2])}</p>`:''}<div class="more"><a href="https://2e.aonprd.com/Search.aspx?q=${encodeURIComponent(h[0])}">Ver no AoN</a></div></article>`).join('')}</div>
+<div class="cards">${herNames.map(h=>`<article class="card"><h3>${esc(h[0])}${h[1]?` <small>${esc(h[1])}</small>`:''}</h3>${h[2]?`<p>${esc(h[2])}</p>`:''}<div class="more"><a href="https://2e.aonprd.com/Search.aspx?q=${encodeURIComponent(h[0])}">Ver no AoN</a></div></article>`).join('')}</div>
 </div></section>`:''}
 
 ${a&&a.feats.length?`<section class="band"><div class="in">

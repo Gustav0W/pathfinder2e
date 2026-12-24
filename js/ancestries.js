@@ -66,13 +66,13 @@ window.ANCESTRIES = [
  feats:[['Orc Ferocity','Uma vez por dia, fica com 1 PV em vez de cair.'],['Orc Weapon Familiarity','Treino com o machado e a espada-falx dos orcs.'],['Iron Fists','Socos mais fortes.']],
  tips:['Orc Ferocity é um dos melhores talentos de nível 1 do jogo.','Os dois aumentos livres deixam o orc bom em qualquer classe.','Combina com quase todo personagem de linha de frente.']},
 
-{s:'gatoide',en:'Catfolk',pt:'Gatoide',d:2,
+{s:'catfolk',en:'Catfolk',pt:'Catfolk',d:2,
  tag:'Ágil, curioso e sempre cai de pé.',
- what:'Os gatoides (catfolk) são humanoides felinos que adoram explorar e contar histórias. São rápidos, têm visão na penumbra e recebem bônus em Destreza e Carisma. A habilidade de cair de pé reduz o dano de queda.',
+ what:'Os catfolk são um povo felino: humanoides com traços de gato que adoram explorar e contar histórias. São rápidos, têm visão na penumbra e recebem bônus em Destreza e Carisma. A habilidade de cair de pé reduz o dano de queda.',
  good:['Espadachim','Ladino','Bardo','Patrulheiro'],
- her:[['Clawed Catfolk','Gatoide com Garras','Ganha um ataque de garras.'],['Hunting Catfolk','Gatoide Caçador','Sente cheiros e rastreia bem.'],['Jungle Catfolk','Gatoide da Selva','Anda sem dificuldade em mata fechada.'],['Nine Lives Catfolk','Gatoide de Sete Vidas','Mais difícil de morrer.'],['Sharp-Eared Catfolk','Gatoide de Orelha Aguçada','Escuta muito bem.'],['Winter Catfolk','Gatoide do Inverno','Resiste ao frio.'],['Liminal Catfolk','Gatoide Liminar','Ligado a lugares de passagem e ao oculto.']],
+ her:[['Clawed Catfolk','Catfolk com Garras','Ganha um ataque de garras.'],['Hunting Catfolk','Catfolk Caçador','Sente cheiros e rastreia bem.'],['Jungle Catfolk','Catfolk da Selva','Anda sem dificuldade em mata fechada.'],['Nine Lives Catfolk','Catfolk de Sete Vidas','Mais difícil de morrer.'],['Sharp-Eared Catfolk','Catfolk de Orelha Aguçada','Escuta muito bem.'],['Winter Catfolk','Catfolk do Inverno','Resiste ao frio.'],['Liminal Catfolk','Catfolk Liminar','Ligado a lugares de passagem e ao oculto.']],
  feats:[['Cat\'s Luck','Uma vez por dia, rola de novo um teste de Reflexos.'],['Catfolk Weapon Familiarity','Treino com armas de lâmina curva.'],['Well-Met Traveler','Bom em conversas com desconhecidos.']],
- tips:['Gatoide de Sete Vidas aumenta a sobrevivência.','Bom para personagens de Destreza e Carisma.','É incomum: confirme com o mestre.']},
+ tips:['A herança Nine Lives Catfolk aumenta a sobrevivência.','Bom para personagens de Destreza e Carisma.','É incomum: confirme com o mestre.']},
 
 {s:'hobgoblin',en:'Hobgoblin',pt:'Hobgoblin',d:2,
  tag:'Disciplinado, organizado e bom em táticas.',
@@ -83,8 +83,8 @@ window.ANCESTRIES = [
  tips:['Ótimo para quem gosta de planejar.','Inteligência alta também dá mais perícias.','É incomum: confirme com o mestre.']},
 
 {s:'kholo',en:'Kholo',pt:'Kholo',d:2,
- tag:'Povo hiena, caçador em bando com faro poderoso.',
- what:'Os kholos são humanoides com traços de hiena que valorizam a família e a caça em grupo. Têm visão na penumbra, mordida e bônus em Força e Inteligência. Combinam com classes de combate que gostam de flanquear junto com os aliados.',
+ tag:'Povo hiena (os antigos gnolls), caçador em bando com faro poderoso.',
+ what:'Os kholos (chamados de gnolls nas edições antigas) são humanoides com traços de hiena que valorizam a família e a caça em grupo. Têm visão na penumbra, mordida e bônus em Força e Inteligência. Combinam com classes de combate que gostam de flanquear junto com os aliados.',
  good:['Bárbaro','Patrulheiro','Guerreiro','Taumaturgo'],
  her:[['Great Kholo','Grande Kholo','Maior e mais forte.'],['Dog Kholo','Kholo Cão','Faro aguçado.'],['Ant Kholo','Kholo Formiga','Pequeno e resistente.'],['Cave Kholo','Kholo das Cavernas','Visão no escuro.'],['Sweetbreath Kholo','Kholo Hálito-Doce','Bom em conversas.'],['Winter Kholo','Kholo do Inverno','Resiste ao frio.'],['Witch Kholo','Kholo Bruxo','Imita vozes e tem um pouco de magia.']],
  feats:[['Hyena Familiar','Ganha um familiar hiena.'],['Kholo Weapon Familiarity','Treino com armas típicas kholo.'],['Pack Hunter','Melhor ao Ajudar um aliado.']],
@@ -98,17 +98,17 @@ window.ANCESTRIES = [
  feats:[['Kobold Breath','Um sopro dracônico de área.'],['Snare Setter','Bom com armadilhas.'],['Dragon\'s Presence','Resiste ao medo e pode intimidar.']],
  tips:['Kobold Breath dá dano em área logo no nível 1.','Tem pouco PV: fique atrás.','É incomum: confirme com o mestre.']},
 
-{s:'povo-lagarto',en:'Lizardfolk',pt:'Povo-lagarto',d:2,
+{s:'lizardfolk',en:'Lizardfolk',pt:'Lizardfolk',d:2,
  tag:'Paciente, bom nadador e com garras.',
- what:'O povo-lagarto (iruxi) é muito antigo, paciente e prático. Nada bem, segura a respiração por muito tempo e tem garras. Recebe bônus em Força e Sabedoria, com penalidade em Inteligência. Combina com druidas, monges e bárbaros.',
+ what:'Os lizardfolk (que se chamam de iruxi) são um povo-lagarto muito antigo, paciente e prático. Nadam bem, seguram a respiração por muito tempo e têm garras. Recebem bônus em Força e Sabedoria, com penalidade em Inteligência. Combina com druidas, monges e bárbaros.',
  good:['Druida','Monge','Bárbaro','Patrulheiro'],
  her:[['Cliffscale Lizardfolk','Lagarto Escama-de-Penhasco','Escala muito bem.'],['Cloudleaper Lizardfolk','Lagarto Salta-Nuvens','Plana durante quedas.'],['Frilled Lizardfolk','Lagarto de Gola','Intimida abrindo a gola.'],['Sandstrider Lizardfolk','Lagarto do Deserto','Resiste ao calor e aguenta sem água.'],['Unseen Lizardfolk','Lagarto Invisível','Muda de cor para se esconder.'],['Wetlander Lizardfolk','Lagarto do Pântano','Nada ainda melhor.'],['Woodstalker Lizardfolk','Lagarto da Floresta','Bom em árvores.']],
  feats:[['Lizardfolk Lore','Conhecimento extra.'],['Marsh Runner','Anda sem dificuldade em pântano.'],['Parthenogenic Hatchling','Mais resistente a doenças.']],
  tips:['As garras ajudam quem luta desarmado.','Bom em campanhas com água e pântano.','É incomum: confirme com o mestre.']},
 
-{s:'povo-rato',en:'Ratfolk',pt:'Povo-rato',d:2,
+{s:'ratfolk',en:'Ratfolk',pt:'Ratfolk',d:2,
  tag:'Esperto, prático e com bochechas que funcionam como bolsos.',
- what:'O povo-rato (ysoki) é pequeno, curioso e muito bom em negociar e fazer coisas. Pode guardar objetos nas bochechas. Recebe bônus em Destreza e Inteligência, com penalidade em Força. Combina com alquimistas, inventores e investigadores.',
+ what:'Os ratfolk (que se chamam de ysoki) são um povo-rato pequeno, curioso e muito bom em negociar e fazer coisas. Podem guardar objetos nas bochechas. Recebem bônus em Destreza e Inteligência, com penalidade em Força. Combina com alquimistas, inventores e investigadores.',
  good:['Alquimista','Inventor','Investigador','Mago'],
  her:[['Deep Rat','Rato das Profundezas','Visão no escuro.'],['Desert Rat','Rato do Deserto','Corre muito rápido de quatro patas.'],['Longsnout Rat','Rato Focinho-Longo','Faro aguçado.'],['Sewer Rat','Rato de Esgoto','Resiste a venenos e doenças.'],['Shadow Rat','Rato das Sombras','Bom em se esconder e intimidar.'],['Snow Rat','Rato da Neve','Resiste ao frio.'],['Tunnel Rat','Rato de Túnel','Passa por espaços apertados.']],
  feats:[['Cheek Pouches','Guarda mais itens nas bochechas.'],['Tinkering Fingers','Conserta coisas sem ferramentas.'],['Rat Familiar','Ganha um familiar rato.']],
@@ -130,14 +130,14 @@ window.ANCESTRIES = [
  feats:[['Tripkee Lore','Conhecimento extra.'],['Croak','Um som que ajuda aliados.'],['Hop Up','Levanta do chão rapidinho.']],
  tips:['Mobilidade excelente para explorar.','Pouco PV: fique atrás.','É incomum: confirme com o mestre.']},
 
-{s:'aiuvarin',en:'Aiuvarin',pt:'Aiuvarin (meio-elfo)',v:1,d:1,
+{s:'aiuvarin',en:'Aiuvarin',pt:'Aiuvarin',v:1,d:1,
  tag:'Herança versátil: descendente de elfo e de outro povo.',
  what:'Aiuvarin é uma herança versátil: você escolhe outra ancestralidade (normalmente humano) e usa esta herança no lugar da herança normal. Ganha visão na penumbra e pode pegar talentos de elfo além dos da sua ancestralidade. É o "meio-elfo" do Remaster.',
  good:['Qualquer classe'],her:[],
  feats:[['Elf Atavism','Ganha uma herança de elfo.'],['Elven Weapon Familiarity','Treino com armas élficas.']],
  tips:['Usado quase sempre com humano.','Dá acesso aos talentos de duas ancestralidades.','Visão na penumbra é uma ótima melhora para humanos.']},
 
-{s:'dromaar',en:'Dromaar',pt:'Dromaar (meio-orc)',v:1,d:1,
+{s:'dromaar',en:'Dromaar',pt:'Dromaar',v:1,d:1,
  tag:'Herança versátil: descendente de orc e de outro povo.',
  what:'Dromaar é uma herança versátil: você escolhe outra ancestralidade (normalmente humano) e usa esta herança no lugar da herança normal. Ganha visão na penumbra e pode pegar talentos de orc, como Orc Ferocity. É o "meio-orc" do Remaster.',
  good:['Bárbaro','Guerreiro','Campeão'],her:[],
@@ -150,9 +150,9 @@ window.ANCESTRIES = [
  good:['Bruxa','Feiticeiro','Oráculo'],her:[],feats:[],
  tips:['Ótimo gancho de história com o mestre.','Visão no escuro ajuda qualquer personagem.','É incomum: confirme com o mestre.']},
 
-{s:'nefilim',en:'Nephilim',pt:'Nefilim',v:1,d:2,
+{s:'nephilim',en:'Nephilim',pt:'Nephilim',v:1,d:2,
  tag:'Herança versátil: sangue celestial, infernal ou de outro plano.',
- what:'Nefilins têm um ancestral de outro plano, como um anjo, um demônio ou um diabo. Isso aparece no corpo: asas pequenas, chifres, olhos brilhantes. Enxergam no escuro e podem pegar talentos ligados à sua origem. Substitui o aasimar e o tiefling do 1e.',
+ what:'Os nephilim têm um ancestral de outro plano, como um anjo, um demônio ou um diabo. Isso aparece no corpo: asas pequenas, chifres, olhos brilhantes. Enxergam no escuro e podem pegar talentos ligados à sua origem. Substitui o aasimar e o tiefling do 1e.',
  good:['Campeão','Clérigo','Feiticeiro'],her:[],feats:[],
  tips:['Escolha a origem planar para dar sabor ao personagem.','Visão no escuro ajuda qualquer personagem.','É incomum: confirme com o mestre.']},
 
@@ -162,15 +162,15 @@ window.ANCESTRIES = [
  good:['Ladino','Feiticeiro','Necromante'],her:[],feats:[],
  tips:['Cuidado: a magia Curar (Heal) normal machuca você.','Converse com o clérigo do grupo.','É incomum: confirme com o mestre.']},
 
-{s:'dragonblood',en:'Dragonblood',pt:'Sangue-de-dragão',v:1,d:2,
+{s:'dragonblood',en:'Dragonblood',pt:'Dragonblood',v:1,d:2,
  tag:'Herança versátil: um dragão na sua linhagem.',
- what:'Personagens sangue-de-dragão descendem de um dragão. Têm escamas, olhos ou chifres dracônicos e podem pegar talentos de sopro e de resistência. É uma herança versátil que combina com qualquer ancestralidade.',
+ what:'Personagens dragonblood descendem de um dragão. Têm escamas, olhos ou chifres dracônicos e podem pegar talentos de sopro e de resistência. É uma herança versátil que combina com qualquer ancestralidade.',
  good:['Feiticeiro','Bárbaro','Campeão'],her:[],feats:[],
  tips:['Combina com a linhagem dracônica do feiticeiro.','Escolha o tipo de dragão pelo elemento.','É incomum: confirme com o mestre.']},
 
-{s:'duskwalker',en:'Duskwalker',pt:'Andarilho do Crepúsculo',v:1,d:2,
+{s:'duskwalker',en:'Duskwalker',pt:'Duskwalker',v:1,d:2,
  tag:'Herança versátil: alma ligada aos psicopompos, guardiões dos mortos.',
- what:'Andarilhos do crepúsculo (duskwalkers) renasceram com a ajuda dos psicopompos, os guardiões das almas. São inimigos naturais de mortos-vivos e não podem se tornar um deles. Enxergam no escuro.',
+ what:'Os duskwalkers renasceram com a ajuda dos psicopompos, os guardiões das almas. São inimigos naturais de mortos-vivos e não podem se tornar um deles. Enxergam no escuro.',
  good:['Taumaturgo','Clérigo','Campeão'],her:[],feats:[],
  tips:['Ótimo em campanhas com mortos-vivos.','Visão no escuro ajuda qualquer personagem.','É incomum: confirme com o mestre.']}
 ];
@@ -179,3 +179,7 @@ window.ATTR={Strength:'Força',Dexterity:'Destreza',Constitution:'Constituição
 window.SIZE={Tiny:'Minúsculo',Small:'Pequeno',Medium:'Médio',Large:'Grande'};
 window.VISION={'Darkvision':'Visão no escuro','Low-Light Vision':'Visão na penumbra','':'Normal'};
 window.RAR={common:'Comum',uncommon:'Incomum',rare:'Rara'};
+
+/* Imagens das ancestralidades colocadas pelo dono do site em img/ancestralidades/.
+   Se uma imagem não existir, a página mostra o brasão no lugar. */
+window.ANC_IMG={Human:'human.webp',Dwarf:'dwarf.png',Elf:'elf.png',Gnome:'gnome.png',Goblin:'goblin.png',Halfling:'halfling.webp',Leshy:'leshy.webp',Orc:'orc.webp',Hobgoblin:'hobgoblin.webp',Kholo:'kholo.png',Kobold:'kobold.webp',Lizardfolk:'lizardfolk.webp',Ratfolk:'ratfolk.png',Tengu:'tengu.webp',Tripkee:'tripkee.png'};

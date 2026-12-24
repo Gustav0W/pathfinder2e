@@ -15,7 +15,7 @@
 <a href="#turno">Turno</a><a href="#criar">Criar personagem</a><a href="#testes">Testes</a><a href="#classes">Classes</a><a href="#ancestralidades">Ancestralidades</a><a href="#condicoes">Condições</a><a href="#glossario">Glossário</a><a href="#atalhos">Atalhos no AoN</a>
 </nav></div></header>
 
-<section class="band hero" id="turno"><div class="in grid">
+<section class="band hero" id="turno"><div id="scene" aria-hidden="true"></div><div class="in grid">
 <div>
 <h1>Pathfinder 2e sem se perder</h1>
 <p>Quase tudo no PF2e gira em torno de uma ideia: no seu turno você tem <strong>3 ações</strong> e <strong>1 reação</strong>. Cada coisa que você faz custa 1, 2 ou 3 ações. Ao lado dá para montar um turno e ver como funciona.</p>
@@ -77,7 +77,7 @@
 <p>A ancestralidade é o "povo" do personagem (no 1e se chamava raça). Ela dá PV iniciais, deslocamento, aumentos de atributo e talentos próprios. Logo depois você escolhe uma <strong>herança</strong>, que é uma variação dentro dela.</p>
 <div class="tools"><input id="qa" type="search" placeholder="Buscar ancestralidade" aria-label="Buscar ancestralidade"></div>
 <div class="cards" id="ca"></div>
-<p style="margin-top:18px"><strong>Heranças versáteis</strong> podem ser combinadas com qualquer ancestralidade. Elas substituem a herança normal: <a href="ancestralidade.html#changeling">changeling</a> (filho de bruxa-hag), <a href="ancestralidade.html#nefilim">nefilim</a> (sangue celestial ou infernal), <a href="ancestralidade.html#aiuvarin">aiuvarin</a> (meio-elfo), <a href="ancestralidade.html#dromaar">dromaar</a> (meio-orc), <a href="ancestralidade.html#dhampir">dhampir</a> (meio-vampiro), <a href="ancestralidade.html#dragonblood">sangue-de-dragão</a> e <a href="ancestralidade.html#duskwalker">andarilho do crepúsculo</a>. Também há <a href="ancestralidade.html#anadi">dezenas de ancestralidades de outros livros</a>.</p>
+<p style="margin-top:18px"><strong>Heranças versáteis</strong> podem ser combinadas com qualquer ancestralidade. Elas substituem a herança normal: <a href="ancestralidade.html#changeling">changeling</a> (filho de bruxa-hag), <a href="ancestralidade.html#nephilim">nephilim</a> (sangue celestial ou infernal), <a href="ancestralidade.html#aiuvarin">aiuvarin</a> (meio-elfo), <a href="ancestralidade.html#dromaar">dromaar</a> (meio-orc), <a href="ancestralidade.html#dhampir">dhampir</a> (meio-vampiro), <a href="ancestralidade.html#dragonblood">dragonblood</a> (sangue de dragão) e <a href="ancestralidade.html#duskwalker">duskwalker</a> (alma guardada pelos psicopompos). Também há <a href="ancestralidade.html#anadi">dezenas de ancestralidades de outros livros</a>.</p>
 </div></section>
 
 <section class="band" id="condicoes"><div class="in">
@@ -309,5 +309,6 @@ const start=d=>{
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
+<script src="js/scene.js"></script>
 </body>
 </html>
