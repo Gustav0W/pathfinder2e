@@ -90,3 +90,13 @@ const CYCLE=['#f28b6c','#7fb0e8','#b9a2f0','#8ccc88','#e8c46a','#5fc9c2','#f08fb
 window.ancColor=en=>ANC_C[en]||CYCLE[[...en].reduce((s,ch)=>s+ch.charCodeAt(0),0)%CYCLE.length];
 window.ancKey=en=>en.toLowerCase();
 })();
+
+/* Retrato redondo recortado do rosto de uma imagem; mostra o brasão se a imagem faltar. */
+window.faceAvatar=function(src,face,col,size,emblemHtml){
+ if(!src||!face)return emblemHtml;
+ return `<span class="ava" style="--acc:${col};width:${size}px;height:${size}px"><span class="face"><img src="${src}" alt="" style="width:${face[2]*100}%;transform:translate(-${face[0]*100}%,-${face[1]*100}%)" onerror="this.closest('.ava').classList.add('noimg')"></span>${emblemHtml}</span>`;
+};
+window.classAvatar=function(c,size){
+ const col=window.classColor(c),f=(window.CLASS_FACE||{})[c.k],img=(window.CLASS_IMG||{})[c.k];
+ return window.faceAvatar(img&&'img/classes/'+img,f,col,size,window.emblem(c.k,col,size,'class'));
+};

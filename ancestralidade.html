@@ -66,7 +66,7 @@ const render=()=>{
  app.innerHTML=`
 <section class="band chero"><div class="in hg"><div>
 <p class="crumb"><a href="index.html#ancestralidades">Ancestralidades</a> › ${esc(x.pt)}</p>
-<h1>${esc(x.pt)}</h1><p class="en">${esc(x.en)}</p>
+<h1>${esc(x.pt)}</h1>${x.pt!==x.en?`<p class="en">${esc(x.en)}</p>`:''}
 ${a?`<p style="font-size:19px;max-width:60ch">${esc(a.tag)}</p>`:`<p style="font-size:19px;max-width:60ch">Ancestralidade de ${esc(st.src||'outro livro')}. Esta página mostra os números oficiais. A descrição completa está no AoN.</p>`}
 ${stats}
 ${vers?'':`<div class="tags"><span>Aumentos: ${esc(boosts)}</span><span>Penalidade: ${esc(flaw)}</span><span>Idiomas: ${esc((st.lang||[]).join(', ')||'—')}</span></div>`}

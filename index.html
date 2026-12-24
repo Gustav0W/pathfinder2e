@@ -194,7 +194,7 @@ const drawCls=()=>{
  const q=norm($('qc').value);
  const list=CLS.filter(c=>(role==='Todas'||c[5].includes(role))&&(!q||norm(c.join(' ')).includes(q)));
  $('cc').innerHTML=list.length?list.map(c=>`<article class="card">
-<div class="chead">${window.emblem(c[8],c[9],52,'class')}<h3>${c[0]} <small>${c[1]}</small></h3></div>
+<div class="chead">${window.classAvatar(window.CLASSES.find(x=>x.s===c[7]),52)}<h3>${c[0]} ${c[0]!==c[1]?`<small>${c[1]}</small>`:''}</h3></div>
 <div class="tags"><span>Atributo-chave: ${c[2]}</span><span>${c[3]} PV/nível</span><span class="diff" title="Dificuldade para iniciante">${'★'.repeat(c[4])}${'☆'.repeat(4-c[4])}</span></div>
 <p>${c[6]}</p>
 <div class="tags">${c[5].map(r=>`<span class="role" style="--rc:${window.ROLE_COLORS[r]}">${r}</span>`).join('')}</div>
@@ -208,7 +208,7 @@ const ANC=window.ANCESTRIES.filter(a=>!a.v).map(a=>{const st=window.ANC_STATS[a.
 const drawAnc=()=>{
  const q=norm($('qa').value);
  const l=ANC.filter(a=>!q||norm(a.join(' ')).includes(q));
- $('ca').innerHTML=l.length?l.map(a=>`<article class="card"><div class="chead">${window.emblem(a[6],a[7],48,'anc')}<h3>${a[0]} <small>${a[1]}</small></h3></div>
+ $('ca').innerHTML=l.length?l.map(a=>`<article class="card"><div class="chead">${window.ancAvatar(a[1],52)}<h3>${a[0]} ${a[0]!==a[1]?`<small>${a[1]}</small>`:''}</h3></div>
 <div class="tags"><span>${a[2]} PV iniciais</span><span>${a[3]}</span></div><p>${a[4]}</p><div class="more"><a class="go" href="ancestralidade.html#${a[5]}">Ver página completa</a><a href="${aon(a[1])}">AoN</a></div></article>`).join(''):'<p class="empty">Nenhuma ancestralidade encontrada.</p>';
 };
 $('qa').addEventListener('input',drawAnc);
@@ -237,7 +237,7 @@ const CON=[
 const drawCon=()=>{
  const q=norm($('qx').value);
  const l=CON.filter(c=>!q||norm(c.join(' ')).includes(q));
- $('cx').innerHTML=l.length?l.map(c=>`<article class="card"><h3>${c[0]} <small>${c[1]}</small></h3><p>${c[2]}</p><a href="${aon(c[1].replace(' X',''))}">Regra completa</a></article>`).join(''):'<p class="empty">Nenhuma condição encontrada.</p>';
+ $('cx').innerHTML=l.length?l.map(c=>`<article class="card"><h3>${c[0]} ${c[0]!==c[1]?`<small>${c[1]}</small>`:''}</h3><p>${c[2]}</p><a href="${aon(c[1].replace(' X',''))}">Regra completa</a></article>`).join(''):'<p class="empty">Nenhuma condição encontrada.</p>';
 };
 $('qx').addEventListener('input',drawCon);
 

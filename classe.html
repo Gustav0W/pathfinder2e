@@ -54,7 +54,7 @@ const render=()=>{
  app.innerHTML=`
 <section class="band chero"><div class="in hg"><div>
 <p class="crumb"><a href="index.html#classes">Classes</a> › ${esc(c.pt)}</p>
-<h1>${esc(c.pt)}</h1><p class="en">${esc(c.en)}</p>
+<h1>${esc(c.pt)}</h1>${c.pt!==c.en?`<p class="en">${esc(c.en)}</p>`:''}
 <p style="font-size:19px;max-width:60ch">${esc(c.tag)}</p>
 <div class="stats">
 <div><small>PV por nível</small><b>${c.hp}</b> <small style="display:inline">+ mod. de Con</small></div>
@@ -64,7 +64,7 @@ const render=()=>{
 </div>
 <div class="tags">${c.roles.map(r=>`<span class="role" style="--rc:${window.ROLE_COLORS[r]}">${esc(r)}</span>`).join('')}</div>
 <a class="aon" href="https://2e.aonprd.com/Classes.aspx?ID=${c.id}">Regras completas no AoN</a>
-</div><div class="art">${window.emblem(c.k,col,240,'class')}</div></div></section>
+</div>${(window.CLASS_IMG||{})[c.k]?`<div class="art"><figure class="portrait"><img src="img/classes/${window.CLASS_IMG[c.k]}" alt="Ilustração de ${esc(c.pt)}" onerror="this.closest('.art').classList.add('noimg')"><span class="badge">${window.emblem(c.k,col,76,'class')}</span></figure><div class="solo">${window.emblem(c.k,col,240,'class')}</div></div>`:`<div class="art">${window.emblem(c.k,col,240,'class')}</div>`}</div></section>
 
 <section class="band"><div class="in two">
 <div><h2>O que essa classe faz</h2><p>${esc(c.what)}</p>

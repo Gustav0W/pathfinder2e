@@ -190,3 +190,8 @@ footer a{color:var(--gold)}
 .portrait .badge svg{width:76px;height:76px;filter:drop-shadow(0 6px 12px rgb(0 0 0/.4))}
 .art.noimg .portrait{display:none}.art .solo{display:none}.art.noimg .solo{display:block}
 @media(max-width:700px){.portrait{width:min(70vw,240px)}}
+/* retrato redondo recortado do rosto (cartões de ancestralidade) */
+.ava{position:relative;flex:none;display:inline-block}
+.ava .face{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff,#e6e9e3);box-shadow:0 0 0 3px var(--acc),0 4px 10px rgb(0 0 0/.35)}
+.ava .face img{position:absolute;left:50%;top:50%;max-width:none;height:auto;mix-blend-mode:multiply}
+.ava>.emblem{display:none}.ava.noimg .face{display:none}.ava.noimg>.emblem{display:block}
