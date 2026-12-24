@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Magias | Guia PF2e</title>
-<meta name="description" content="Magias de Pathfinder 2e (truques, rank 1 e rank 2 do Player Core 1 e 2) resumidas em português. Marque as que seu personagem sabe, monte as magias do dia e consulte rápido na sessão.">
+<meta name="description" content="Magias de Pathfinder 2e (truques, rank 1 e rank 2 de todos os livros) resumidas em português. Marque as que seu personagem sabe, monte as magias do dia e consulte rápido na sessão.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
@@ -32,6 +32,8 @@
 .trd{display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
 .trd span{display:inline-flex;align-items:center;gap:5px}
 .trd span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--tc)}
+.trd .bk{margin-left:auto;color:var(--mute);font-size:12.5px}
+.trd .bk::before{display:none}
 .st{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:4px 12px;margin:0;font-size:14.5px}
 .st div{padding:0;border:0}
 .st dt{font-size:12.5px;font-weight:600;color:var(--mute)}
@@ -95,7 +97,7 @@
 <section class="band chero"><div class="in">
 <div id="wiz" aria-hidden="true"></div>
 <h1>Magias</h1>
-<p>Truques e magias de rank 1 e 2 do Player Core 1 e 2, resumidos em português. Marque com <b>Sei</b> as que o seu personagem conhece e coloque no <b>Do dia</b> as que ele preparou. No dia da sessão é só abrir a aba Do dia e consultar.</p>
+<p>Truques e magias de rank 1 e 2 de todos os livros, resumidos em português. Dá para filtrar só o Player Core ou um livro específico. Marque com <b>Sei</b> as que o seu personagem conhece e coloque no <b>Do dia</b> as que ele preparou. No dia da sessão é só abrir a aba Do dia e consultar.</p>
 <p style="font-size:15px">A lista fica salva neste navegador. Para usar em outro aparelho, toque em <b>Levar para outro aparelho</b> e abra o link lá.</p>
 <div class="mtabs" role="tablist" id="tabs">
 <button role="tab" data-v="dia" aria-selected="false">Do dia <b id="nDia">0</b></button>
@@ -109,6 +111,7 @@
 <input type="search" id="q" placeholder="Buscar por nome (inglês ou português) ou efeito: cura, fogo, medo…" aria-label="Buscar magia">
 <div class="chips" id="fTrad" aria-label="Tradição"></div>
 <div class="chips" id="fRank" aria-label="Rank"></div>
+<select id="fBook" aria-label="Livro" style="max-width:420px"></select>
 </div>
 <div id="out"></div>
 </div></section>
@@ -121,6 +124,7 @@
 <script src="js/wizard.js"></script>
 <script src="js/spells-data.js"></script>
 <script src="js/spells-pt.js"></script>
+<script src="js/spells-pt2.js"></script>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -135,19 +139,28 @@ const m=v=>String(Math.round(v*0.3*10)/10).replace('.',',');
 const pes=n=>`${n} pés (${m(n)} m)`;
 const shape={cone:'cone',burst:'explosão',emanation:'emanação',line:'linha',cube:'cubo'};
 const AREA={'1 5-foot square':'1 quadrado de 5 pés','1 cubic foot':'1 pé cúbico','4 contiguous 5-foot squares or':'4 quadrados vizinhos (ou 1 objeto)','a 5-foot cube':'cubo de 5 pés','all squares in a 20-foot burst':'explosão de 20 pés','squares on the ground in a 15-foot burst':'chão numa explosão de 15 pés','two contiguous 5-foot cubes':'2 cubos de 5 pés vizinhos'};
-const area=a=>AREA[a]||a.replace(/^(\d+)-foot (\w+)$/,(x,n,t)=>`${shape[t]||t} de ${n} pés`);
-const range=r=>r==='touch'?'toque':r==='varies'?'varia':r==='0 feet'?'você':r.replace(/^(\d+) [Ff]eet$/,(x,n)=>pes(+n));
+const area=a=>AREA[a]||a.replace(/^(\d+)-foot radius (\w+)$/,'$1-foot $2').replace(/^(\d+)-foot (\w+)$/,(x,n,t)=>`${shape[t]||t} de ${n} pés`);
+const range=r=>RANGE[r]?RANGE[r]:r==='touch'?'toque':r==='varies'?'varia':r==='0 feet'?'você':r.replace(/^(\d+) [Ff]eet$/,(x,n)=>pes(+n));
 const TARGET={'1 creature':'1 criatura','1 willing creature':'1 criatura voluntária','1 object':'1 objeto','1 living creature':'1 criatura viva','the triggering creature':'quem ativou a reação','the triggering foe':'o inimigo que ativou','1 ally and 1 enemy':'1 aliado e 1 inimigo','1 corpse':'1 cadáver','1 creature or object':'1 criatura ou objeto','1 creature or unattended object':'1 criatura ou objeto solto','1 creature that is undead or otherwise has void healing':'1 morto-vivo (ou quem se cura com vazio)','1 creature with the minion trait that you summoned or permanently control':'1 lacaio seu','1 door, lock, or container':'1 porta, fechadura ou baú','1 dying creature':'1 criatura morrendo','1 falling creature':'1 criatura caindo','1 item or spell effect':'1 item ou magia','1 living creature or 1 willing undead creature':'1 criatura viva ou 1 morto-vivo voluntário','1 lock, or a door or container with a latch':'1 fechadura, porta ou baú','1 non-magical object in your possession of 1 Bulk or less':'1 objeto seu não mágico (até 1 Volume)','1 object (cook, lift, or tidy only)':'1 objeto','1 object no more than 10 feet by 10 feet by 10 feet':'1 objeto de até 10 × 10 × 10 pés','1 object of 1 Bulk or less':'1 objeto de até 1 Volume','1 object or creature':'1 objeto ou criatura','1 object or willing creature':'1 objeto ou criatura voluntária','1 or 2 creatures':'1 ou 2 criaturas','1 or more creatures':'1 a 3 criaturas','1 spell effect or unattended magic item':'1 magia ou item mágico solto','1 target':'1 alvo','1 to 3 willing creatures':'1 a 3 criaturas voluntárias','1 unattended object':'1 objeto solto','1 unattended object of Light bulk or less':'1 objeto solto e leve','1 weapon that is unattended or wielded by a willing creature':'1 arma','1 willing creature that is your companion':'seu companheiro','1 willing living creature':'1 criatura viva voluntária','1 willing living creature or 1 undead creature':'1 criatura viva voluntária ou 1 morto-vivo','a gemstone worth 6 gp or more':'1 gema de 6 po ou mais','an unworked piece of wood up to 20 cubic feet in volume':'madeira bruta (até 20 pés cúbicos)','non-magical object of light Bulk or less':'1 objeto leve não mágico','up to 5 creatures':'até 5 criaturas','varies':'varia'};
 const DUR={'1 minute':'1 minuto','10 minutes':'10 minutos','sustained up to 1 minute':'sustentada, até 1 min','1 hour':'1 hora','varies':'varia','until your next daily preparations':'até as preparações','8 hours':'8 horas','sustained':'sustentada','1 round':'1 rodada','until the start of your next turn':'até o seu próximo turno','5 minutes':'5 minutos','unlimited':'ilimitada','1 or more rounds (see below)':'1 rodada ou mais','10 minutes or 8 hours':'10 min ou 8 horas','2 rounds':'2 rodadas','see below':'veja o texto','see text':'até entregar (24 h)','unlimited (see below)':'ilimitada','until the end of the target\'s next turn':'até o fim do próximo turno do alvo','until the end of your turn':'até o fim do seu turno'};
 const DEF={'basic Reflex':'Reflexos básico','Reflex':'Reflexos','Will':'Vontade','basic Fortitude':'Fortitude básica','Fortitude':'Fortitude','AC':'CA (ataque)'};
+// traduções dos números das magias dos outros livros
+Object.assign(AREA,{'1 5-foot cube':'cubo de 5 pés','10-foot-by-10-foot square':'quadrado de 10 × 10 pés','20-foot radius burst':'explosão de 20 pés','30-foot emanation (see text)':'emanação de 30 pés','60-foot line along the ground':'linha de 60 pés no chão','cube of dirt 5 feet across or smaller':'cubo de terra de até 5 pés','line 60 feet or longer':'linha de 60 pés ou mais'});
+Object.assign(TARGET,{'1 Large or smaller corpse':'1 cadáver Grande ou menor','1 allied creature':'1 aliado','1 animal':'1 animal','1 broken weapon that is unattended or held by a willing creature':'1 arma quebrada','1 club or staff you hold':'1 clava ou bordão seu','1 container of 2 Bulk or less':'1 recipiente de até 2 Volumes','1 corporeal creature':'1 criatura corpórea','1 creature or an unattended object of 2 Bulk or less':'1 criatura ou objeto solto (até 2 Volumes)','1 creature or corpse':'1 criatura ou cadáver','1 creature or unattended metal object':'1 criatura ou objeto de metal solto','1 creature other than yourself':'1 criatura (não você)','1 creature standing on the ground':'1 criatura no chão','1 creature taking bleed damage':'1 criatura sangrando','1 creature whose true name you know':'1 criatura cujo nome verdadeiro você sabe','1 creature with a land Speed greater than yours':'1 criatura mais rápida que você','1 creature with a skeleton':'1 criatura com esqueleto','1 creature with teeth':'1 criatura com dentes','1 creature you’ve met':'1 criatura que você conhece','1 creature, unattended object, or hazard or structure made of stone or earth':'1 criatura, objeto ou estrutura de pedra ou terra','1 cubic foot of clean food or water':'1 pé cúbico de comida ou água','1 enemy':'1 inimigo','1 flat unattended surface or a non-magical object of light Bulk':'1 superfície ou objeto leve','1 held object of 2 Bulk or less':'1 objeto segurado (até 2 Volumes)','1 living creature that has 0 HP':'1 criatura viva com 0 PV','1 living or undead creature':'1 criatura viva ou morta-viva','1 magical light effect':'1 luz mágica','1 metal item or metal creature':'1 item ou criatura de metal','1 metal object':'1 objeto de metal','1 metal object of 5 Bulk or less that\'s unattended or attended by a willing creature':'1 objeto de metal (até 5 Volumes)','1 metal trap or device':'1 armadilha ou mecanismo de metal','1 metal weapon that is unattended or attended by a willing creature':'1 arma de metal','1 non-hostile domesticated animal':'1 animal doméstico não hostil','1 non-magical object of 1 Bulk or less':'1 objeto não mágico (até 1 Volume)','1 object up to 10 Bulk':'1 objeto de até 10 Volumes','1 or 2 willing creatures':'1 ou 2 criaturas voluntárias','1 piece of clothing currently worn by you or an ally':'1 roupa sua ou de um aliado','1 piece of unprocessed wood, reeds, or plant fiber of 1 Bulk or less':'1 pedaço de madeira ou fibra (até 1 Volume)','1 piercing or slashing weapon you’re wielding':'1 arma perfurante ou cortante sua','1 poison on or in an object':'1 veneno num objeto','1 to 3 non-magical stones or sling bullets':'1 a 3 pedras ou balas de funda','1 touched shield (unattended or in your possession) and 1 willing creature':'1 escudo e 1 criatura voluntária','1 unattended metallic object up to 5 Bulk':'1 objeto de metal solto (até 5 Volumes)','1 unattended non-magical object of 1 Bulk or less':'1 objeto solto não mágico (até 1 Volume)','1 unattended object of light Bulk or less':'1 objeto solto e leve','1 undead minion you control':'1 lacaio morto-vivo seu','1 weapon':'1 arma','1 willing creature or object':'1 criatura voluntária ou objeto','1 willing creature that would take damage from the triggering effect':'1 aliado que ia levar dano','1 willing creature with an unarmed claw Strike':'1 criatura voluntária com garras','1 zombie of level 1 or lower':'1 zumbi de nível 1 ou menos','2 creatures':'2 criaturas','2 creatures or objects':'2 criaturas ou objetos','2 creatures that each have an unfriendly or worse attitude toward the other':'2 criaturas que se detestam','2 unattended objects, which must each be of light Bulk or less':'2 objetos soltos e leves','2 willing creatures':'2 criaturas voluntárias','The triggering creature':'quem ativou a reação','a handful of dirt or mud':'um punhado de terra ou lama','a wall or other solid, immobile surface':'uma parede ou superfície fixa','all creatures and unattended objects in the area':'tudo na área','creatures who are hostile toward each other':'criaturas hostis entre si','one club or staff you\'re wielding':'1 clava ou bordão seu','one door or similar opening':'1 porta ou abertura','one metal weapon you are wielding':'1 arma de metal sua','one object (see below)':'1 objeto','one object held by one creature and the creature holding it':'1 objeto segurado e quem o segura','one unoccupied 5-foot square':'1 quadrado vazio','the creature that took damage':'quem levou o dano','up to 1 gallon of non-magical liquid or up to 5 pounds of food':'até 4 litros de líquido ou 2 kg de comida','up to 10 metal objects with a total Bulk of 1 or less':'até 10 objetos de metal (1 Volume no total)','up to 200 unattended objects in range, each of light Bulk or less':'até 200 objetos leves','up to 3 creatures':'até 3 criaturas','up to 5 willing creatures':'até 5 criaturas voluntárias','up to 50 feet of rope or a nonliving rope-like object':'até 50 pés de corda','up to 6 creatures':'até 6 criaturas','you and 1 other humanoid':'você e 1 humanoide','you and 1 willing creature':'você e 1 criatura voluntária','you or 1 ally':'você ou 1 aliado','your companion':'seu companheiro','your companion or eidolon':'seu companheiro ou eidolon','your companion, eidolon, or familiar':'seu companheiro, eidolon ou familiar','your dead familiar of 4th level or lower':'seu familiar morto (até nível 4)','your eidolon':'seu eidolon','your eidolon or familiar':'seu eidolon ou familiar','your eidolon, or a creature with the minion trait under your control':'seu eidolon ou lacaio'});
+Object.assign(DUR,{'1 day':'1 dia','1 hour or until expended':'1 hora ou até gastar','1 minute (see text)':'1 minuto','1 minute or until expended':'1 minuto ou até gastar','1 minute or until used':'1 minuto ou até usar','1 week':'1 semana','1 year':'1 ano','24 hours':'24 horas','3 rounds':'3 rodadas','5 rounds':'5 rodadas','sustained for up to 1 minute':'sustentada, até 1 min','sustained up to 10 minutes':'sustentada, até 10 min','until the end of your next turn':'até o fim do seu próximo turno','until the next time you make your daily preparations':'até as preparações','until the next time you make your daily preparations or until discharged':'até as preparações ou até usar','up to 1 minute':'até 1 minuto','up to 24 hours':'até 24 horas','up to 8 hours':'até 8 horas'});
+Object.assign(DEF,{'Fortitude (see text)':'Fortitude','basic Fortitude, see text':'Fortitude básica','basic reflex':'Reflexos básico'});
+const RANGE={'1 mile':'1,6 km','1,000 feet':'1.000 pés (300 m)','10 miles':'16 km','500-foot-radius emanation centered on you':'500 pés em volta de você','planetary':'o planeta todo'};
 const TRT={Mental:'mental',Illusion:'ilusão',Attack:'ataque',Summon:'invocação',Healing:'cura',Emotion:'emoção',Water:'água',Auditory:'auditivo',Wood:'madeira',Visual:'visual',Polymorph:'metamorfose',Plant:'planta',Incapacitation:'incapacitação',Detection:'detecção',Vitality:'vitalidade',Subtle:'sutil',Sonic:'sônico',Fire:'fogo',Air:'ar',Void:'vazio',Poison:'veneno',Light:'luz',Force:'força',Spirit:'espírito',Electricity:'eletricidade',Earth:'terra',Curse:'maldição',Aura:'aura',Sanctified:'santificada',Nonlethal:'não letal',Morph:'transformação',Metal:'metal',Linguistic:'linguístico',Fear:'medo',Cold:'frio',Acid:'ácido',Teleportation:'teletransporte',Sleep:'sono',Revelation:'revelação',Prediction:'previsão',Olfactory:'olfativo',Move:'movimento',Misfortune:'infortúnio',Fungus:'fungo',Fortune:'fortuna',Extradimensional:'extradimensional',Disease:'doença',Death:'morte',Darkness:'escuridão'};
 const TRT_TIP={Incapacitation:'Criaturas de nível maior que o dobro do rank da magia melhoram um grau no teste.',Subtle:'Dá para conjurar sem ninguém perceber.',Attack:'Conta na penalidade de ataques múltiplos.'};
 const acts=a=>{
  const d=n=>'<b></b>'.repeat(n);
  if(a==='1'||a==='2'||a==='3')return {h:d(+a),t:a==='1'?'1 ação':a+' ações'};
  if(a==='1-3')return {h:d(1)+'–'+d(3),t:'1 a 3 ações'};
+ if(a==='1-2')return {h:d(1)+'–'+d(2),t:'1 ou 2 ações'};
+ if(a==='Two Actions or Three Actions')return {h:d(2)+'–'+d(3),t:'2 ou 3 ações'};
+ if(a==='Two Actions to 2 rounds')return {h:d(2)+' a 2 rodadas',t:'2 ações a 2 rodadas'};
  if(a==='R')return {h:'<b class="o"></b> reação',t:'reação'};
- const T={'1m':'1 minuto','10m':'10 minutos','1h':'1 hora'};return {h:T[a]||a,t:T[a]||a};
+ const T={'5 minutes':'5 minutos','1m':'1 minuto','10m':'10 minutos','1h':'1 hora'};return {h:T[a]||a,t:T[a]||a};
 };
 
 // ---------- estado salvo ----------
@@ -159,16 +172,21 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const known=id=>st.k.includes(id);
 const inDay=id=>id in st.d;
 
-let fT='',fR='',q='';
+let fT='',fR='',fB='',q='';
+const isPC=s=>/^Player Core/.test(s.b);
+const BOOKS=Object.entries(S.reduce((o,s)=>(o[s.b]=(o[s.b]||0)+1,o),{})).sort((a,b)=>b[1]-a[1]);
+$('fBook').innerHTML=[['',`Todos os livros (${S.length})`],['PC',`Só Player Core 1 e 2 (${S.filter(isPC).length})`],...BOOKS.map(([b,n])=>[b,`${b} (${n})`])].map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');
+$('fBook').addEventListener('change',e=>{fB=e.target.value;render()});
+const RAR=['','Incomum','Rara','Única'];
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2200)};
 
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const match=s=>(!fT||s.t.includes(fT))&&(fR===''||s.r===+fR)&&(!q||norm(s.n+' '+s.pt+' '+s.txt).includes(q));
+const match=s=>(!fB||(fB==='PC'?isPC(s):s.b===fB))&&(!fT||s.t.includes(fT))&&(fR===''||s.r===+fR)&&(!q||norm(s.n+' '+s.pt+' '+s.txt).includes(q));
 const fmt=t=>esc(t).replace(/(Sucesso crítico|Sucesso|Falha crítica|Falha|Crítico):/g,'<b>$1:</b>');
 
 const card=(s,view)=>{
  const a=acts(s.a);
- const stats=[['Alcance',s.rg&&range(s.rg)],['Área',s.ar&&area(s.ar)],['Alvo',s.tg&&(TARGET[s.tg]||s.tg)],['Defesa',s.sv&&(DEF[s.sv]||s.sv)],['Duração',s.du&&(DUR[s.du]||s.du)]].filter(x=>x[1]);
+ const stats=[['Alcance',s.rg&&range(s.rg)],['Área',s.ar&&area(s.ar)],['Alvo',s.tg&&(TARGET[s.tg]||area(s.tg))],['Defesa',s.sv&&(DEF[s.sv]||s.sv)],['Duração',s.du&&(DUR[s.du]||s.du)]].filter(x=>x[1]);
  const tr=s.tr.map(t=>`<span class="${TRT_TIP[t]?'warnt':''}" ${TRT_TIP[t]?`title="${esc(TRT_TIP[t])}"`:''}>${esc(TRT[t]||t)}</span>`).join('');
  const k=known(s.id),c=st.d[s.id]||0,used=st.u[s.id]||0;
  let foot;
@@ -183,7 +201,7 @@ const card=(s,view)=>{
  const gone=view==='dia'&&s.r>0&&c>0&&used>=c;
  return `<article class="sp${k?' k':''}${gone?' gone':''}" id="m${s.id}">
 <header><span class="ac" title="${a.t}" aria-label="${a.t}">${a.h}</span><h3>${esc(s.n)}${s.pt&&s.pt!==s.n?`<small>${esc(s.pt)}</small>`:''}</h3><span class="rk">${s.r===0?'Truque':'Rank '+s.r}</span></header>
-<div class="trd">${[...s.t].map(t=>`<span style="--tc:${TRAD[t][1]}">${TRAD[t][0]}</span>`).join('')}${s.u?'<span style="--tc:#e8a26a">Incomum</span>':''}</div>
+<div class="trd">${[...s.t].map(t=>`<span style="--tc:${TRAD[t][1]}">${TRAD[t][0]}</span>`).join('')}${s.u?`<span style="--tc:#e8a26a">${RAR[s.u]}</span>`:''}<span class="bk">${esc(s.b)}</span></div>
 ${stats.length?`<dl class="st">${stats.map(([l,v])=>`<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''}
 <p>${fmt(s.txt)}</p>
 ${s.amp?`<p class="amp">${fmt(s.amp)}</p>`:''}
