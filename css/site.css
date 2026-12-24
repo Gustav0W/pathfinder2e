@@ -22,7 +22,7 @@ input,select{min-height:44px;border-radius:10px;border:1px solid var(--line);bac
 /* topo */
 header{background:var(--wine);color:#fff;position:sticky;top:0;z-index:5}
 header .in{display:flex;gap:16px;align-items:center;padding:10px max(5vw,16px)}
-header b{font-family:Cinzel,serif;font-size:18px;white-space:nowrap}
+header b{font-family:Cinzel,serif;font-size:18px;white-space:nowrap;flex:none}
 nav{display:flex;gap:4px;overflow-x:auto}
 nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px;font-size:15px}
 nav a:hover{background:#ffffff22}
