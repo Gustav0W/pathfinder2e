@@ -211,7 +211,7 @@ const drawAnc=()=>{
  const q=norm($('qa').value);
  const l=ANC.filter(a=>!q||norm(a.join(' ')).includes(q));
  const full=a=>`<article class="card"><div class="chead">${window.ancAvatar(a[1],52)}<h3>${a[0]} ${a[0]!==a[1]?`<small>${a[1]}</small>`:''}</h3></div>
-${a[2]?`<div class="tags"><span>${a[2]} PV iniciais</span><span>${a[3]}</span></div>`:''}<p>${a[4]}</p><div class="more"><a class="go" href="ancestralidade.html#${a[5]}">Ver página completa</a><a href="${aon(a[1])}">AoN</a></div></article>`;
+${a[2]?`<div class="tags"><span>${a[2]} PV iniciais</span><span>${a[3]}</span><span>${srcOf(a)}</span></div>`:''}<p>${a[4]}</p><div class="more"><a class="go" href="ancestralidade.html#${a[5]}">Ver página completa</a><a href="${aon(a[1])}">AoN</a></div></article>`;
  const isV=a=>window.ANCESTRIES.find(x=>x.en===a[1]).v;
  const srcOf=a=>(window.ANC_STATS[a[1]]||{}).src;
  /* Ancestralidades de outros livros: só os números oficiais, sem texto próprio ainda. */
@@ -219,13 +219,17 @@ ${a[2]?`<div class="tags"><span>${a[2]} PV iniciais</span><span>${a[3]}</span></
  const known=new Set(window.ANCESTRIES.map(x=>x.en));
  const others=Object.entries(window.ANC_STATS).filter(([k])=>!known.has(k)).sort((x,y)=>x[0].localeCompare(y[0])).filter(([k,s])=>!q||norm(k+' '+s.src+' '+((window.ANC_BRIEF||{})[k]||'')).includes(q));
  const mini=([k,s])=>`<a class="mini" href="ancestralidade.html#${k.toLowerCase().replace(/[^a-z0-9]+/g,'-')}">${window.ancAvatar(k,40)}<span><b>${k}</b>${(window.ANC_BRIEF||{})[k]?`<i>${window.ANC_BRIEF[k]}</i>`:''}<small>${s.src}${s.hp?` · ${s.hp} PV`:''} · ${RR[s.rar]||''}</small></span></a>`;
+ /* Mesma organização do AoN: comuns, incomuns e raras; heranças versáteis à parte.
+    As que têm página completa aparecem em cartões grandes; as outras, em cartões pequenos com uma frase. */
+ const rarOf=k=>(window.ANC_STATS[k]||{}).rar;
+ const vOther=([k,s])=>s.hp==null&&k!=='Awakened Animal';
  const groups=[
-  ['Player Core','o livro básico: as mais comuns em qualquer mesa',l.filter(a=>!isV(a)&&srcOf(a)==='Player Core')],
-  ['Player Core 2','o segundo livro básico',l.filter(a=>!isV(a)&&srcOf(a)==='Player Core 2')],
-  ['Heranças versáteis','combinam com qualquer ancestralidade, no lugar da herança normal',l.filter(isV)]
- ];
- const html=groups.map(([t,n,g])=>g.length?`<h3 class="grp">${t} <small>${g.length} · ${n}</small></h3><div class="cards">${g.map(full).join('')}</div>`:'').join('')
-  +(others.length?`<h3 class="grp">Outros livros <small>${others.length} · o que cada uma é, em uma frase; os números oficiais estão na página</small></h3><div class="minis">${others.map(mini).join('')}</div>`:'');
+  ['Comuns','livres para qualquer jogador; todas do Player Core','common'],
+  ['Incomuns','combine com o mestre antes de escolher','uncommon'],
+  ['Raras','precisam da permissão do mestre','rare']
+ ].map(([t,n,r])=>[t,n,l.filter(a=>!isV(a)&&rarOf(a[1])===r),others.filter(o=>!vOther(o)&&o[1].rar===r)]);
+ groups.push(['Heranças versáteis','combinam com qualquer ancestralidade, no lugar da herança normal',l.filter(isV),others.filter(vOther)]);
+ const html=groups.map(([t,n,g,o])=>(g.length+o.length)?`<h3 class="grp">${t} <small>${g.length+o.length} · ${n}</small></h3>${g.length?`<div class="cards">${g.map(full).join('')}</div>`:''}${o.length?`<div class="minis"${g.length?' style="margin-top:12px"':''}>${o.map(mini).join('')}</div>`:''}`:'').join('');
  $('ca').innerHTML=html||'<p class="empty">Nenhuma ancestralidade encontrada.</p>';
 };
 $('qa').addEventListener('input',drawAnc);
