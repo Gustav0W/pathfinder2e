@@ -133,6 +133,7 @@ const PT=window.SPELL_PT;
 const S=window.SPELLS.map(s=>{const p=PT[s.n]||[s.n,'',''];return {...s,pt:p[0],txt:p[1],amp:p[2]}});
 const byId=new Map(S.map(s=>[s.id,s]));
 const TRAD={A:['Arcana','#7fb0e8'],D:['Divina','#e8c46a'],O:['Ocultista','#b9a2f0'],P:['Primal','#8ccc88']};
+const CL={W:'Witch (hex)',B:'Bardo (composição)',P:'Psíquico (amplificável)',S:'Summoner',N:'Necromancer',M:'Mítica',I:'Item mágico'};
 
 // ---------- tradução dos números ----------
 const m=v=>String(Math.round(v*0.3*10)/10).replace('.',',');
@@ -150,7 +151,7 @@ Object.assign(TARGET,{'1 Large or smaller corpse':'1 cadáver Grande ou menor','
 Object.assign(DUR,{'1 day':'1 dia','1 hour or until expended':'1 hora ou até gastar','1 minute (see text)':'1 minuto','1 minute or until expended':'1 minuto ou até gastar','1 minute or until used':'1 minuto ou até usar','1 week':'1 semana','1 year':'1 ano','24 hours':'24 horas','3 rounds':'3 rodadas','5 rounds':'5 rodadas','sustained for up to 1 minute':'sustentada, até 1 min','sustained up to 10 minutes':'sustentada, até 10 min','until the end of your next turn':'até o fim do seu próximo turno','until the next time you make your daily preparations':'até as preparações','until the next time you make your daily preparations or until discharged':'até as preparações ou até usar','up to 1 minute':'até 1 minuto','up to 24 hours':'até 24 horas','up to 8 hours':'até 8 horas'});
 Object.assign(DEF,{'Fortitude (see text)':'Fortitude','basic Fortitude, see text':'Fortitude básica','basic reflex':'Reflexos básico'});
 const RANGE={'1 mile':'1,6 km','1,000 feet':'1.000 pés (300 m)','10 miles':'16 km','500-foot-radius emanation centered on you':'500 pés em volta de você','planetary':'o planeta todo'};
-const TRT={Mental:'mental',Illusion:'ilusão',Attack:'ataque',Summon:'invocação',Healing:'cura',Emotion:'emoção',Water:'água',Auditory:'auditivo',Wood:'madeira',Visual:'visual',Polymorph:'metamorfose',Plant:'planta',Incapacitation:'incapacitação',Detection:'detecção',Vitality:'vitalidade',Subtle:'sutil',Sonic:'sônico',Fire:'fogo',Air:'ar',Void:'vazio',Poison:'veneno',Light:'luz',Force:'força',Spirit:'espírito',Electricity:'eletricidade',Earth:'terra',Curse:'maldição',Aura:'aura',Sanctified:'santificada',Nonlethal:'não letal',Morph:'transformação',Metal:'metal',Linguistic:'linguístico',Fear:'medo',Cold:'frio',Acid:'ácido',Teleportation:'teletransporte',Sleep:'sono',Revelation:'revelação',Prediction:'previsão',Olfactory:'olfativo',Move:'movimento',Misfortune:'infortúnio',Fungus:'fungo',Fortune:'fortuna',Extradimensional:'extradimensional',Disease:'doença',Death:'morte',Darkness:'escuridão'};
+const TRT={Hex:'hex',Composition:'composição',Mythic:'mítica',Impossible:'impossível',Thrall:'servo',Psychic:'psíquico',Mental:'mental',Illusion:'ilusão',Attack:'ataque',Summon:'invocação',Healing:'cura',Emotion:'emoção',Water:'água',Auditory:'auditivo',Wood:'madeira',Visual:'visual',Polymorph:'metamorfose',Plant:'planta',Incapacitation:'incapacitação',Detection:'detecção',Vitality:'vitalidade',Subtle:'sutil',Sonic:'sônico',Fire:'fogo',Air:'ar',Void:'vazio',Poison:'veneno',Light:'luz',Force:'força',Spirit:'espírito',Electricity:'eletricidade',Earth:'terra',Curse:'maldição',Aura:'aura',Sanctified:'santificada',Nonlethal:'não letal',Morph:'transformação',Metal:'metal',Linguistic:'linguístico',Fear:'medo',Cold:'frio',Acid:'ácido',Teleportation:'teletransporte',Sleep:'sono',Revelation:'revelação',Prediction:'previsão',Olfactory:'olfativo',Move:'movimento',Misfortune:'infortúnio',Fungus:'fungo',Fortune:'fortuna',Extradimensional:'extradimensional',Disease:'doença',Death:'morte',Darkness:'escuridão'};
 const TRT_TIP={Incapacitation:'Criaturas de nível maior que o dobro do rank da magia melhoram um grau no teste.',Subtle:'Dá para conjurar sem ninguém perceber.',Attack:'Conta na penalidade de ataques múltiplos.'};
 const acts=a=>{
  const d=n=>'<b></b>'.repeat(n);
@@ -181,7 +182,7 @@ const RAR=['','Incomum','Rara','Única'];
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2200)};
 
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const match=s=>(!fB||(fB==='PC'?isPC(s):s.b===fB))&&(!fT||s.t.includes(fT))&&(fR===''||s.r===+fR)&&(!q||norm(s.n+' '+s.pt+' '+s.txt).includes(q));
+const match=s=>(!fB||(fB==='PC'?isPC(s):s.b===fB))&&(!fT||(fT==='X'?!!s.cl:s.t.includes(fT)))&&(fR===''||s.r===+fR)&&(!q||norm(s.n+' '+s.pt+' '+s.txt).includes(q));
 const fmt=t=>esc(t).replace(/(Sucesso crítico|Sucesso|Falha crítica|Falha|Crítico):/g,'<b>$1:</b>');
 
 const card=(s,view)=>{
@@ -201,7 +202,7 @@ const card=(s,view)=>{
  const gone=view==='dia'&&s.r>0&&c>0&&used>=c;
  return `<article class="sp${k?' k':''}${gone?' gone':''}" id="m${s.id}">
 <header><span class="ac" title="${a.t}" aria-label="${a.t}">${a.h}</span><h3>${esc(s.n)}${s.pt&&s.pt!==s.n?`<small>${esc(s.pt)}</small>`:''}</h3><span class="rk">${s.r===0?'Truque':'Rank '+s.r}</span></header>
-<div class="trd">${[...s.t].map(t=>`<span style="--tc:${TRAD[t][1]}">${TRAD[t][0]}</span>`).join('')}${s.u?`<span style="--tc:#e8a26a">${RAR[s.u]}</span>`:''}<span class="bk">${esc(s.b)}</span></div>
+<div class="trd">${[...s.t].map(t=>`<span style="--tc:${TRAD[t][1]}">${TRAD[t][0]}</span>`).join('')}${s.cl?`<span style="--tc:#e8a26a">Truque de classe: ${CL[s.cl]}</span>`:''}${s.u?`<span style="--tc:#e8a26a">${RAR[s.u]}</span>`:''}<span class="bk">${esc(s.b)}</span></div>
 ${stats.length?`<dl class="st">${stats.map(([l,v])=>`<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''}
 <p>${fmt(s.txt)}</p>
 ${s.amp?`<p class="amp">${fmt(s.amp)}</p>`:''}
@@ -224,7 +225,7 @@ const slotsBox=()=>{
 const render=()=>{
  $('nAll').textContent=S.length;$('nSei').textContent=st.k.length;$('nDia').textContent=Object.keys(st.d).length;
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===st.v));
- $('fTrad').innerHTML=[['','Todas as tradições'],...Object.entries(TRAD).map(([k,v])=>[k,v[0],v[1]])].map(([k,l,c])=>`<button data-t="${k}" class="${fT===k?'on':''}" aria-pressed="${fT===k}">${c?`<i style="background:${c}"></i>`:''}${l}</button>`).join('');
+ $('fTrad').innerHTML=[['','Todas as tradições'],...Object.entries(TRAD).map(([k,v])=>[k,v[0],v[1]]),['X','De classe (hex, composição…)','#e8a26a']].map(([k,l,c])=>`<button data-t="${k}" class="${fT===k?'on':''}" aria-pressed="${fT===k}">${c?`<i style="background:${c}"></i>`:''}${l}</button>`).join('');
  $('fRank').innerHTML=[['','Todos os ranks'],['0','Truques'],['1','Rank 1'],['2','Rank 2']].map(([k,l])=>`<button data-r="${k}" class="${fR===k?'on':''}" aria-pressed="${fR===k}">${l}</button>`).join('');
  const out=$('out');
  if(st.v==='todas'){
